@@ -42,3 +42,14 @@ test('evidence ledger exposes a valid table: every row child is a cell or header
   await expect(page.getByRole('row').nth(1).getByRole('cell')).toHaveCount(5);
   await expect(page.getByRole('columnheader', { includeHidden: true })).toHaveCount(5);
 });
+
+test('switching to Zen mid-dive clears the 3D scroll styles from the hero (BUG-004)', async ({ page }) => {
+  await page.goto('/?lite');
+  await page.waitForFunction(() => document.documentElement.classList.contains('js'));
+  const intro = page.locator('.dive-intro');
+  // scroll into the dive until the animation loop has written to the hero
+  await expect.poll(async () => { await page.mouse.wheel(0, 300); return intro.evaluate((e: HTMLElement) => e.style.transform); }).toContain('scale');
+  await page.keyboard.press('z');
+  await expect(page.locator('html')).toHaveClass(/zen/);
+  await expect.poll(() => intro.evaluate((e: HTMLElement) => e.style.transform + e.style.opacity + e.style.visibility + e.style.filter)).toBe('');
+});

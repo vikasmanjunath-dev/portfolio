@@ -104,7 +104,11 @@ export default function Dive() {
       }
     };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', pm); };
+    return () => {
+      cancelAnimationFrame(raf); removeEventListener('pointermove', pm);
+      // the static Zen page must not inherit the dive's scroll styles (a scaled hero overflows phones; a faded one is invisible)
+      for (const el of [intro.current, end.current, ...panels.current]) if (el) for (const k of ['opacity', 'transform', 'visibility', 'filter', 'pointer-events']) el.style.removeProperty(k);
+    };
   }, [zen]);
 
   return (
