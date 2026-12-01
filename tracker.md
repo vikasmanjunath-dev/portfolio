@@ -9,7 +9,7 @@
 | T-006 | M1 | Merge hardening, CI green, deploy, curl -I | P0 | .5 | done | - | CI green + headers live | O1.KR1 |
 | T-007 | M1 | Phone-width audit of all sitemap routes (tests/routes.spec.ts) | P1 | .5 | done | - | 20/20 pass | O1.KR1 |
 | T-008 | M1 | Evidence table a11y (BUG-003); CI on hardening pushes | P1 | .5 | done | - | Lighthouse a11y 1.0 on /evidence/ | O1.KR2 |
-| T-009 | M1 | Merge T-007, T-008, T-010 to main and deploy | P1 | .25 | blocked | owner OK | live a11y 1.0 | O1.KR2 |
+| T-009 | M1 | Merge T-007, T-008, T-010 to main and deploy | P1 | .25 | done | - | live a11y 1.0 | O1.KR2 |
 
 | T-010 | M1 | Fix BUG-004 (hero styles survive Zen) | P0 | .5 | done | - | regression test | O1.KR2 |
 
@@ -18,10 +18,10 @@ B-01 Which domain, and may money be spent? Default: stay on vikas-manjunath.verc
 B-02 Enable Vercel Analytics in dashboard? Default: yes.
 B-03 Phone number is in this public repo and on /print/resume/. Keep? Default: keep (unchanged).
 ## Progress
-M1 7/8, M2 0/1, M3 0/1.
+M1 8/8, M2 0/1, M3 0/1.
 ## Changelog
 2026-12-01: files created; T-001..T-003 done.
 2026-12-01: T-007, T-008 done; all 20 routes audited (a11y, SEO).
 2026-12-01: T-010 done (real user bug found by the audit).
 ## Next
-T-009, T-004, T-005.
+T-004, T-005.

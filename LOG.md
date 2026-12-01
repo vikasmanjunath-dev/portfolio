@@ -2,3 +2,4 @@
 2026-12-01 | merged, deployed | CI pass (finos perf 0.82), 5 headers live, no console errors | f1a27fc
 2026-12-01 | route audit, evidence table roles, CI on hardening | e2e 39/39, parity 0 mismatches | see git log
 2026-12-01 | BUG-004 fix, BUG-005 retry | e2e 40/40 local | see git log
+2026-12-01 | merged, deployed 8745a30 | main CI pass 40 tests; 2 live regression tests pass
