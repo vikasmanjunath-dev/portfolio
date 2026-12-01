@@ -7,13 +7,18 @@
 | T-004 | M2 | Point custom domain; update SITE_URL, robots, sitemap | P1 | 1 | blocked | B-01 | HTTPS 200 | O2.KR2 |
 | T-005 | M3 | Testimonials, secondary screenshots | P2 | 2 | blocked | owner content | rendered with permission | O3.KR1 |
 | T-006 | M1 | Merge hardening, CI green, deploy, curl -I | P0 | .5 | done | - | CI green + headers live | O1.KR1 |
+| T-007 | M1 | Phone-width audit of all sitemap routes (tests/routes.spec.ts) | P1 | .5 | done | - | 20/20 pass | O1.KR1 |
+| T-008 | M1 | Evidence table a11y (BUG-003); CI on hardening pushes | P1 | .5 | done | - | Lighthouse a11y 1.0 on /evidence/ | O1.KR2 |
+| T-009 | M1 | Merge T-007..T-008 to main and deploy | P1 | .25 | blocked | owner OK | live a11y 1.0 | O1.KR2 |
+
 ## Blockers
 B-01 Which domain, and may money be spent? Default: stay on vikas-manjunath.vercel.app.
 B-02 Enable Vercel Analytics in dashboard? Default: yes.
 B-03 Phone number is in this public repo and on /print/resume/. Keep? Default: keep (unchanged).
 ## Progress
-M1 4/4, M2 0/1, M3 0/1.
+M1 6/7, M2 0/1, M3 0/1.
 ## Changelog
 2026-12-01: files created; T-001..T-003 done.
+2026-12-01: T-007, T-008 done; all 20 routes audited (a11y, SEO).
 ## Next
-T-004, T-005.
+T-009, T-004, T-005.

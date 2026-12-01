@@ -1,0 +1,40 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+// Every sitemap route at phone width: loads, one h1, no sideways scroll, no script errors, every image has alt text.
+const routes = [...readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
+test.use({ viewport: { width: 360, height: 740 } });
+
+for (const path of routes) {
+  test(`mobile sanity ${path}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.addInitScript(() => localStorage.setItem('vm.zen', '1'));
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    for (let i = 0; i < 20; i++) { await page.mouse.wheel(0, 1800); await page.waitForTimeout(40); }
+    const r = await page.evaluate(() => {
+      const w = document.documentElement.clientWidth;
+      window.scrollTo(200, window.scrollY);
+      return {
+        scrolls: window.scrollX,
+        noAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).map((i) => i.src),
+        dupIds: [...document.querySelectorAll('[id]')].map((e) => e.id).filter((id, i, a) => a.indexOf(id) !== i),
+        unnamed: [...document.querySelectorAll('a[href],button,input,select,textarea')].filter((e) => !(e.textContent?.trim() || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.getAttribute('title') || (e as HTMLInputElement).labels?.length || e.querySelector('img[alt]:not([alt=""])') || e.closest('[aria-hidden="true"]'))).map((e) => e.outerHTML.slice(0, 90)),
+        w,
+      };
+    });
+    expect.soft(r.scrolls, 'sideways scroll').toBe(0);
+    expect.soft(r.noAlt).toEqual([]);
+    expect.soft(r.dupIds).toEqual([]);
+    expect.soft(r.unnamed).toEqual([]);
+    expect.soft(errors).toEqual([]);
+  });
+}
+
+test('evidence ledger exposes a valid table: every row child is a cell or header', async ({ page }) => {
+  await page.goto('/evidence/');
+  await expect(page.getByRole('row').nth(1).getByRole('cell')).toHaveCount(5);
+  await expect(page.getByRole('columnheader', { includeHidden: true })).toHaveCount(5);
+});

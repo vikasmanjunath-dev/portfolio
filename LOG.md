@@ -1,2 +1,3 @@
 2026-12-01 | clip deferral, vercel.json headers, CSP tests | e2e 18/18, parity 0 mismatches, 1468 links | aacc608
 2026-12-01 | merged, deployed | CI pass (finos perf 0.82), 5 headers live, no console errors | f1a27fc
+2026-12-01 | route audit, evidence table roles, CI on hardening | e2e 39/39, parity 0 mismatches | see git log
