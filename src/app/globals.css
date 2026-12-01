@@ -538,7 +538,7 @@ html[data-aud="judge"] #labs { order: -80; } html[data-aud="judge"] #journey { o
 html[data-aud="founder"] #work { order: -80; } html[data-aud="founder"] #decisions { order: -79; } html[data-aud="founder"] #method { order: -78; } html[data-aud="founder"] #proof { order: -77; } html[data-aud="founder"] #about { order: -76; }
 
 /* lab recordings */
-.clip { margin: 18px 0 22px; display: grid; gap: 8px; } .clip video { width: 100%; max-width: 960px; height: auto; border-radius: 14px; border: 1px solid var(--line2); background: var(--bg2); }
+.clip { margin: 18px 0 22px; display: grid; gap: 8px; } .clip video { width: 100%; box-sizing: border-box; max-width: 960px; height: auto; border-radius: 14px; border: 1px solid var(--line2); background: var(--bg2); }
 
 /* phones: the intro's text and buttons stack instead of sitting side by side */
 @media (max-width: 820px) { .dive-intro .hero-sub { grid-template-columns: minmax(0, 1fr); } .dive-intro .hero-cta { justify-content: flex-start; } .dive-intro .hero-cta .pill { flex: 1 1 calc(50% - 12px); justify-content: space-between; } }
