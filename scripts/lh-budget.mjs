@@ -9,7 +9,8 @@ const BUDGET = [
 let fail = 0;
 for (const [path, min] of BUDGET) {
   const o = `lh-${path.replace(/\W/g, '_')}.json`;
-  execFileSync('npx', ['--yes', 'lighthouse@12', `http://localhost:4300${path}`, '--output=json', `--output-path=${o}`, '--quiet', '--chrome-flags=--headless=new --no-sandbox', '--only-categories=performance,accessibility,best-practices,seo'], { stdio: 'inherit' });
+  const run = () => execFileSync('npx', ['--yes', 'lighthouse@12', `http://localhost:4300${path}`, '--output=json', `--output-path=${o}`, '--quiet', '--chrome-flags=--headless=new --no-sandbox', '--only-categories=performance,accessibility,best-practices,seo'], { stdio: 'inherit' });
+  try { run(); } catch { console.log(`retry ${path}: Lighthouse crashed (not a budget result)`); run(); }
   const c = JSON.parse(readFileSync(o, 'utf8')).categories;
   for (const [k, m] of Object.entries(min)) { const s = c[k].score; const ok = s >= m; if (!ok) fail++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${path} ${k} ${s} (min ${m})`); }
 }
