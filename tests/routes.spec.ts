@@ -17,15 +17,19 @@ for (const path of routes) {
     const r = await page.evaluate(() => {
       const w = document.documentElement.clientWidth;
       window.scrollTo(200, window.scrollY);
+      const clipped = (e: Element) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true; return false; };
+      const wide = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > w + 0.5 && !clipped(e)).slice(0, 6)
+        .map((e) => `${e.tagName}.${e.getAttribute('class')} in .${e.parentElement?.className} right=${Math.round(e.getBoundingClientRect().right)} "${e.textContent?.slice(0, 30)}"`);
       return {
         scrolls: window.scrollX,
+        wide: `sideways scroll; scrollWidth ${document.documentElement.scrollWidth}; ${wide.join(' | ')}`,
         noAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).map((i) => i.src),
         dupIds: [...document.querySelectorAll('[id]')].map((e) => e.id).filter((id, i, a) => a.indexOf(id) !== i),
         unnamed: [...document.querySelectorAll('a[href],button,input,select,textarea')].filter((e) => !(e.textContent?.trim() || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.getAttribute('title') || (e as HTMLInputElement).labels?.length || e.querySelector('img[alt]:not([alt=""])') || e.closest('[aria-hidden="true"]'))).map((e) => e.outerHTML.slice(0, 90)),
         w,
       };
     });
-    expect.soft(r.scrolls, 'sideways scroll').toBe(0);
+    expect.soft(r.scrolls, r.wide).toBe(0);
     expect.soft(r.noAlt).toEqual([]);
     expect.soft(r.dupIds).toEqual([]);
     expect.soft(r.unnamed).toEqual([]);
