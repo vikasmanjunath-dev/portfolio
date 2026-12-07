@@ -55,7 +55,7 @@ const hello: Draw = (x, W, H) => {
   x.fillStyle = '#0d1117'; x.fillRect(0, 0, W, H); txt(x, 'HELLO,', 70, 190, 150, '#f0f6fc', sans, 900); txt(x, 'WORLD.', 70, 330, 150, '#58a6ff', sans, 900);
   const rows: [string, string, string][] = [['print("Hello, World")', 'Python', '#3572A5'], ['console.log("Hello, World")', 'TypeScript', '#3178c6'], ['println("Hello, World")', 'Kotlin', '#A97BFF'], ["SELECT 'Hello, World';", 'SQL', '#e38c00'], ['document.title = "Hello, World"', 'JavaScript', '#f1e05a']];
   rows.forEach(([code, lang, c], i) => { const y = 470 + i * 150; x.fillStyle = '#161b22'; x.fillRect(70, y - 70, W - 140, 112); x.fillStyle = c; x.fillRect(70, y - 70, 10, 112); txt(x, lang.toUpperCase(), 110, y - 24, 22, c, mono, 700); txt(x, code, 110, y + 22, 38, '#e6edf3', mono, 600); });
-  txt(x, 'five languages · nine projects', 70, H - 90, 30, '#8b949e', mono, 500);
+  txt(x, 'five languages · eleven projects', 70, H - 90, 30, '#8b949e', mono, 500);
 };
 
 const blr: Draw = (x, W, H) => {

@@ -13,27 +13,27 @@ export type TechCat = 'Language' | 'Frontend' | 'Backend' | 'Data' | 'AI / ML' |
 export type Tech = { id: string; name: string; cat: TechCat; ver?: string; projects: string[]; note: string; ev: Ev };
 export const TECH: Tech[] = [
   { id: 'py', name: 'Python', cat: 'Language', ver: '3.11-3.12', projects: ['akaarai', 'dueclock', 'onlymeta', 'relay-ai', 'nifty-analyser', 'syndicate', 'finos', 'bunkbudget'], note: 'Servers, rule engines, ML pipelines, compilers, a game. The language I reach for first.', ev: 'doc' },
-  { id: 'ts', name: 'TypeScript', cat: 'Language', projects: ['vybes-lynk', 'relay-ai', 'syndicate', 'finos', 'dueclock'], note: 'Typed clients (VYBES LYNK, RELAY dashboard, Syndicate), the Expo app, and this site’s lab ports.', ev: 'doc' },
+  { id: 'ts', name: 'TypeScript', cat: 'Language', projects: ['vybes-lynk', 'relay-ai', 'syndicate', 'finos', 'dueclock', 'kadaisi-parcel', 'campus-innovation-os'], note: 'Typed clients (VYBES LYNK, RELAY dashboard, Syndicate), the Expo app, and this site’s lab ports.', ev: 'doc' },
   { id: 'js', name: 'JavaScript', cat: 'Language', projects: ['finos', 'bunkbudget', 'dueclock'], note: 'Vanilla multi-page FIN-OS web app and BunkBudget; the DueClock JS SDK.', ev: 'doc' },
   { id: 'kt', name: 'Kotlin', cat: 'Language', ver: '2.0.20', projects: ['akaarai'], note: 'The AkaarAI Android app, Jetpack Compose.', ev: 'doc' },
-  { id: 'sql', name: 'SQL / PL-pgSQL', cat: 'Language', projects: ['vybes-lynk', 'dueclock', 'finos', 'syndicate'], note: 'Privacy functions, RLS policies, migrations with rollbacks, 283 database assertions.', ev: 'doc' },
+  { id: 'sql', name: 'SQL / PL-pgSQL', cat: 'Language', projects: ['vybes-lynk', 'dueclock', 'finos', 'syndicate', 'kadaisi-parcel', 'campus-innovation-os'], note: 'Privacy functions, RLS policies, migrations with rollbacks, 283 database assertions.', ev: 'doc' },
   { id: 'c', name: 'C · C++', cat: 'Language', projects: [], note: 'Listed on the résumé from coursework. No project on this site uses them.', ev: 'self' },
 
-  { id: 'react', name: 'React', cat: 'Frontend', ver: '19', projects: ['vybes-lynk', 'relay-ai', 'syndicate'], note: 'Component UIs for three products.', ev: 'doc' },
-  { id: 'next', name: 'Next.js', cat: 'Frontend', ver: '16', projects: ['syndicate'], note: 'App Router web app; this site is also a Next.js static export.', ev: 'ok' },
-  { id: 'tw', name: 'Tailwind CSS', cat: 'Frontend', ver: '3-4', projects: ['vybes-lynk', 'relay-ai', 'syndicate'], note: 'Utility styling with AA-safe colour decisions.', ev: 'doc' },
+  { id: 'react', name: 'React', cat: 'Frontend', ver: '19', projects: ['vybes-lynk', 'relay-ai', 'syndicate', 'kadaisi-parcel', 'campus-innovation-os'], note: 'Component UIs for three products.', ev: 'doc' },
+  { id: 'next', name: 'Next.js', cat: 'Frontend', ver: '16', projects: ['syndicate', 'campus-innovation-os'], note: 'App Router web app; this site is also a Next.js static export.', ev: 'ok' },
+  { id: 'tw', name: 'Tailwind CSS', cat: 'Frontend', ver: '3-4', projects: ['vybes-lynk', 'relay-ai', 'syndicate', 'kadaisi-parcel', 'campus-innovation-os'], note: 'Utility styling with AA-safe colour decisions.', ev: 'doc' },
   { id: 'rn', name: 'Expo · React Native', cat: 'Frontend', ver: 'SDK 57 · RN 0.86', projects: ['finos'], note: 'The FIN-OS mobile app: 1,655 tests.', ev: 'doc' },
   { id: 'compose', name: 'Jetpack Compose', cat: 'Frontend', projects: ['akaarai'], note: 'Material 3 Android UI.', ev: 'doc' },
   { id: 'cap', name: 'Capacitor', cat: 'Frontend', ver: '8', projects: ['vybes-lynk'], note: 'Android and iOS shells for the PWA.', ev: 'doc' },
-  { id: 'leaf', name: 'Leaflet', cat: 'Frontend', projects: ['vybes-lynk'], note: 'Live campus map with hand-written clustering.', ev: 'ok' },
+  { id: 'leaf', name: 'Leaflet', cat: 'Frontend', projects: ['vybes-lynk', 'kadaisi-parcel'], note: 'Live campus map with hand-written clustering.', ev: 'ok' },
 
   { id: 'fastapi', name: 'FastAPI', cat: 'Backend', projects: ['akaarai', 'dueclock', 'onlymeta', 'relay-ai', 'finos', 'syndicate', 'bunkbudget'], note: 'The API layer of seven products.', ev: 'doc' },
   { id: 'nginx', name: 'Nginx gateway', cat: 'Backend', projects: ['finos'], note: 'Single front door with rate limiting and security headers.', ev: 'doc' },
   { id: 'ws', name: 'WebSocket · SSE', cat: 'Backend', projects: ['finos', 'onlymeta'], note: 'Audio streaming (FIN-OS) and live dashboards (OnlyMeta).', ev: 'doc' },
   { id: 'prisma', name: 'Prisma · Auth.js', cat: 'Backend', ver: '6.12 · v5', projects: ['syndicate'], note: 'Typed data access and credential sessions.', ev: 'doc' },
 
-  { id: 'pg', name: 'PostgreSQL', cat: 'Data', projects: ['vybes-lynk', 'dueclock', 'syndicate', 'bunkbudget', 'finos'], note: 'Row-level security, query tuning (index-only scan 63 ms to 0.05 ms).', ev: 'doc' },
-  { id: 'sb', name: 'Supabase', cat: 'Data', projects: ['vybes-lynk', 'finos', 'dueclock'], note: 'Auth, Postgres, RLS, Realtime, Storage.', ev: 'doc' },
+  { id: 'pg', name: 'PostgreSQL', cat: 'Data', projects: ['vybes-lynk', 'dueclock', 'syndicate', 'bunkbudget', 'finos', 'kadaisi-parcel', 'campus-innovation-os'], note: 'Row-level security, query tuning (index-only scan 63 ms to 0.05 ms).', ev: 'doc' },
+  { id: 'sb', name: 'Supabase', cat: 'Data', projects: ['vybes-lynk', 'finos', 'dueclock', 'kadaisi-parcel', 'campus-innovation-os'], note: 'Auth, Postgres, RLS, Realtime, Storage.', ev: 'doc' },
   { id: 'sqlite', name: 'SQLite', cat: 'Data', projects: ['relay-ai', 'onlymeta', 'dueclock', 'finos'], note: 'Durable queues, per-region stores, FTS5 keyword index.', ev: 'doc' },
   { id: 'qdrant', name: 'Qdrant · Redis', cat: 'Data', projects: ['finos'], note: 'Vector store and ingestion workers for hybrid retrieval.', ev: 'doc' },
 
@@ -49,14 +49,14 @@ export const TECH: Tech[] = [
 
   { id: 'hmac', name: 'HMAC signing · Fernet', cat: 'Security', projects: ['onlymeta', 'dueclock'], note: 'Replay-safe signed requests, encrypted secrets at rest.', ev: 'ok' },
   { id: 'chain', name: 'Hash-chained audit', cat: 'Security', projects: ['onlymeta', 'dueclock'], note: 'Tamper-evident logs with a verify endpoint.', ev: 'doc' },
-  { id: 'rls', name: 'Row-level security', cat: 'Security', projects: ['vybes-lynk', 'finos', 'dueclock'], note: 'Authorisation enforced by the database, not the client.', ev: 'doc' },
+  { id: 'rls', name: 'Row-level security', cat: 'Security', projects: ['vybes-lynk', 'finos', 'dueclock', 'kadaisi-parcel', 'campus-innovation-os'], note: 'Authorisation enforced by the database, not the client.', ev: 'doc' },
   { id: 'hdr', name: 'CSP · HSTS · rate limits', cat: 'Security', projects: ['finos', 'vybes-lynk', 'onlymeta'], note: 'Headers and per-key throttles.', ev: 'doc' },
   { id: 'threat', name: 'Threat modelling', cat: 'Security', projects: ['relay-ai', 'vybes-lynk'], note: 'Six trust boundaries (RELAY); scraping, stalking and ban evasion (VYBES LYNK).', ev: 'doc' },
 
   { id: 'pytest', name: 'pytest · Hypothesis', cat: 'Quality', projects: ['dueclock', 'akaarai', 'onlymeta', 'relay-ai', 'nifty-analyser', 'syndicate'], note: 'Thousands of tests; property tests against an independent calculator.', ev: 'doc' },
-  { id: 'vitest', name: 'Vitest · Playwright · axe', cat: 'Quality', projects: ['vybes-lynk', 'syndicate', 'finos'], note: '266 unit, 24 e2e, zero serious accessibility issues across 3 viewports.', ev: 'doc' },
+  { id: 'vitest', name: 'Vitest · Playwright · axe', cat: 'Quality', projects: ['vybes-lynk', 'syndicate', 'finos', 'kadaisi-parcel', 'campus-innovation-os'], note: '266 unit, 24 e2e, zero serious accessibility issues across 3 viewports.', ev: 'doc' },
   { id: 'mut', name: 'Mutation testing', cat: 'Quality', projects: ['vybes-lynk', 'dueclock'], note: 'SQL 29/30, TypeScript 22/22, DueClock 30/30 mutants killed.', ev: 'doc' },
-  { id: 'a11y', name: 'WCAG AA accessibility', cat: 'Quality', projects: ['finos', 'vybes-lynk', 'relay-ai'], note: 'Contrast failures 596 to 29; 44 px targets enforced by a test.', ev: 'doc' },
+  { id: 'a11y', name: 'WCAG AA accessibility', cat: 'Quality', projects: ['finos', 'vybes-lynk', 'relay-ai', 'kadaisi-parcel'], note: 'Contrast failures 596 to 29; 44 px targets enforced by a test.', ev: 'doc' },
 
   { id: 'docker', name: 'Docker · Compose', cat: 'Infra', projects: ['finos', 'relay-ai', 'onlymeta', 'dueclock', 'syndicate'], note: 'Multi-service stacks, pinned sandbox images, health checks.', ev: 'doc' },
   { id: 'hosting', name: 'Vercel · Netlify · Fly.io', cat: 'Infra', projects: ['finos', 'bunkbudget', 'dueclock'], note: 'Static hosting and a Fly.io app config.', ev: 'doc' },

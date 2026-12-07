@@ -15,7 +15,7 @@ export default function BuildLog() {
     <section className="sec" id="journey" aria-labelledby="jH">
       <div className="wrap">
         <div className="sec-head"><p className="mono kicker rv">Build log · from git history, changelogs and Claude Code sessions</p><h2 className="h2" id="jH"><Split text="Dated, in order, with the commits and sessions behind it." /></h2>
-          <p className="lead rv">{total} commits across five repositories and {sess} recorded Claude Code sessions on this machine, from the first FIN-OS commit on 12 May 2026 to today. The numbers are counted from the logs, not remembered.</p></div>
+          <p className="lead rv">{total} commits across five repositories and {sess} recorded Claude Code sessions on this machine, from the first FIN-OS commit on 12 May 2026 to today. The numbers are counted from the logs, not remembered. GitHub-wide, <a className="alink" href="https://git-wrapped.com/profiles/vikasmanjunath-dev" target="_blank" rel="noopener noreferrer">Git Wrapped</a> showed 1,072 commits for 2026 when I checked on 6 Dec.</p></div>
         <div className="bl-grid">
           <div className="bl-card rv"><span className="mono">FIN-OS commits per month <Ev k="doc" src="git log, Initial Deployment repository" /></span>
             <div className="bl-bars">{FIN_MONTHS.map(([m, n]) => <div key={m}><i style={{ height: `${Math.max(2, (n / maxC) * 100)}%` }} /><b>{n}</b><span>{m}</span></div>)}</div>

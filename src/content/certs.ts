@@ -1,9 +1,20 @@
-// Generated from the certificates posted on LinkedIn (read from the posts and the certificate images). Participation only: none of the events is a win.
+// Generated from the certificates posted on LinkedIn (read from the posts, the certificate images and screenshots supplied on 7 Dec 2026). Participation only: none of the events is a win.
 // `img` = file in /public/certs, `w`/`h` = pixel size (stops layout shift). A missing `img` means the post showed no usable image.
 
 export type CertItem = { id: string; title: string; group: string; org: string; kind: 'event' | 'course'; date?: string; img?: string; w?: number; h?: number; note?: string };
 
 export const CERT_LIST: CertItem[] = [
+  { id: "nextgen-ai-hackathon", title: "NextGen AI Hackathon", group: "Unstop hackathons", org: "Organised by Product Space \u00b7 via Unstop", kind: "event", date: "6 Dec 2026", img: "/certs/nextgen-ai-hackathon.webp", w: 992, h: 682 },
+  { id: "ai-product-buildathon", title: "AI Product Buildathon", group: "Unstop hackathons", org: "Organised by Product Space \u00b7 via Unstop", kind: "event", date: "6 Dec 2026", img: "/certs/ai-product-buildathon.webp", w: 996, h: 682 },
+  { id: "codepune-thinkers", title: "CodePuneThinkers Hackathon", group: "Unstop hackathons", org: "Organised by HackWithPune \u00b7 via Unstop", kind: "event", date: "3 Dec 2026", img: "/certs/codepune-thinkers.webp", w: 1030, h: 700 },
+  { id: "nasa-space-apps-2026", title: "NASA Space Apps Challenge 2026", group: "Unstop hackathons", org: "Organised by NIT Raipur \u00b7 via Unstop", kind: "event", img: "/certs/nasa-space-apps-2026.webp", w: 988, h: 674 },
+  { id: "gradient-data-analytics", title: "Data Analytics Hackathon", group: "Unstop hackathons", org: "Organised by Gradient Learnings \u00b7 via Unstop", kind: "event", img: "/certs/gradient-data-analytics.webp", w: 801, h: 555 },
+  { id: "codezen-india-2026", title: "CodeZen India 2026: National Hackathon", group: "WeCodeCoders national hackathons", org: "Organised by WeCodeCoders \u00b7 via Unstop", kind: "event", img: "/certs/codezen-india-2026.webp", w: 800, h: 556 },
+  { id: "gcloud-agents", title: "Gen AI Agents: Transform Your Organization", group: "Google Cloud (completion badges)", org: "", kind: "course", date: "6 Dec 2026", img: "/certs/gcloud-agents.webp", w: 385, h: 350 },
+  { id: "gcloud-apps", title: "Gen AI Apps: Transform Your Work", group: "Google Cloud (completion badges)", org: "", kind: "course", date: "6 Dec 2026", img: "/certs/gcloud-apps.webp", w: 385, h: 350 },
+  { id: "gcloud-landscape", title: "Gen AI: Navigate the Landscape", group: "Google Cloud (completion badges)", org: "", kind: "course", date: "6 Dec 2026", img: "/certs/gcloud-landscape.webp", w: 385, h: 350 },
+  { id: "gcloud-concepts", title: "Gen AI: Unlock Foundational Concepts", group: "Google Cloud (completion badges)", org: "", kind: "course", date: "5 Dec 2026", img: "/certs/gcloud-concepts.webp", w: 385, h: 350 },
+  { id: "gcloud-chatbot", title: "Gen AI: Beyond the Chatbot", group: "Google Cloud (completion badges)", org: "", kind: "course", date: "5 Dec 2026", img: "/certs/gcloud-chatbot.webp", w: 385, h: 350 },
   { id: "cicada-project-expo", title: "Project Expo", group: "CICADA 2026", org: "TechForcz × Atria Institute of Technology", kind: "event", date: "19 Nov 2026", img: "/certs/cicada-project-expo.webp", w: 1400, h: 989 },
   { id: "cicada-ipl-auction", title: "IPL Auction", group: "CICADA 2026", org: "TechForcz × Atria Institute of Technology", kind: "event", date: "19 Nov 2026", img: "/certs/cicada-ipl-auction.webp", w: 1400, h: 994 },
   { id: "cicada-24h-hackathon", title: "24-hour hackathon (OnlyMeta)", group: "CICADA 2026", org: "TechForcz × Atria Institute of Technology", kind: "event", date: "20–21 Nov 2026", img: "/certs/cicada-24h-hackathon.webp", w: 1400, h: 995 },

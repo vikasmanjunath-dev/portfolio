@@ -8,7 +8,9 @@ export const RUN: Record<string, RunInfo> = {
     cmds: ['git clone https://github.com/vikasmanjunath-dev/FIN-OS.git', 'cd FIN-OS', 'python3 -m http.server 3000   # serve the web app locally', 'npm run check               # static audits', 'npm test                    # JS unit tests and pytest files'],
     note: 'From the README. The browser test suites need Playwright and Chromium; the voice agent needs a local Ollama model.',
   },
-  'vybes-lynk': { cmds: [], note: PRIVATE },
+  'vybes-lynk': { repo: `${GH}/VYBES-LYNK`, cmds: [], note: 'The source is public. I have not yet verified a clean build from a fresh clone, so no run commands are listed here.' },
+  'campus-innovation-os': { repo: `${GH}/Campus-Innovation-OS`, cmds: [], note: 'The source is public. I have not yet verified a clean build from a fresh clone, so no run commands are listed here.' },
+  'kadaisi-parcel': { repo: `${GH}/Kadaisi-Parcel`, cmds: ['git clone https://github.com/vikasmanjunath-dev/Kadaisi-Parcel.git', 'cd Kadaisi-Parcel', 'npm install', 'npm run db:start   # needs Docker and psql', 'cp .env.example .env.local   # add the printed publishable key', 'npm run dev'], note: 'From the README. The repository is large because it carries the film and 3D assets.' },
   akaarai: { cmds: [], note: PRIVATE },
   dueclock: {
     repo: `${GH}/DueClock`,

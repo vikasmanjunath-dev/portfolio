@@ -10,7 +10,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL, EMAIL, LINKEDIN, GITHUB, FAQ } from '@/content/site';
 
 const title = 'Vikas Manjunath · Products you can verify';
-const description = 'Computer-science undergraduate in Bengaluru. Four core products (FIN-OS, VYBES LYNK, AkaarAI, DueClock) plus five secondary builds, each with its problem, architecture, full stack, decisions and proof. Run the engineering in four live labs.';
+const description = 'Computer-science undergraduate in Bengaluru. Four core products (FIN-OS, VYBES LYNK, AkaarAI, DueClock) plus seven secondary builds, each with its problem, architecture, full stack, decisions and proof. Run the engineering in four live labs.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

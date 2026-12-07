@@ -165,7 +165,7 @@ export default function Dive() {
         <div className="dive-end" ref={end} style={{ opacity: 0, visibility: 'hidden' }}>
           <p className="mono">The core</p>
           <h2>That was the surface.</h2>
-          <p>Everything below is verifiable. Four core projects in depth, five secondary builds, four live engines to run, and every decision I turned down.</p>
+          <p>Everything below is verifiable. Four core projects in depth, seven secondary builds, four live engines to run, and every decision I turned down.</p>
           <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}><a className="pill" href="#work" data-mag>See the four core projects</a><a className="pill ghost" href="#labs" data-mag>Run a lab</a></p>
         </div>
 

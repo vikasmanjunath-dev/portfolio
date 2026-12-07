@@ -16,7 +16,7 @@ export default function Page() {
         <div className="wrap">
           <p className="mono kicker">Evidence ledger</p>
           <h1 className="h2">Every number on this site, and what backs it.</h1>
-          <p className="lead">{LEDGER.length} claims from the nine case files, flattened into one table. Filter by evidence class to see exactly how much is checkable by you and how much is only my own record. Machine-readable copy: <a className="alink" href="/evidence.json">evidence.json</a>.</p>
+          <p className="lead">{LEDGER.length} claims from the eleven case files, flattened into one table. Filter by evidence class to see exactly how much is checkable by you and how much is only my own record. Machine-readable copy: <a className="alink" href="/evidence.json">evidence.json</a>.</p>
           <LedgerTable claims={LEDGER} counts={LEDGER_COUNTS} />
         </div>
       </main>

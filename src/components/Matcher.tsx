@@ -34,7 +34,7 @@ export default function Matcher() {
           {r.gaps.length > 0 && (
             <div className="limits"><h3>Asked for, not in my projects</h3>
               <p style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{r.gaps.map((g) => <span className="fchip" key={g}>{g}</span>)}</p>
-              <p className="lab-note">I have not used these in the nine projects on this site. I would rather tell you now than have you find out in an interview.</p></div>
+              <p className="lab-note">I have not used these in the eleven projects on this site. I would rather tell you now than have you find out in an interview.</p></div>
           )}
         </div>
       )}

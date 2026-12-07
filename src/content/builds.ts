@@ -65,3 +65,63 @@ export const BUNK: Project = {
   skills: ['Vanilla JavaScript application design', 'Client-side PDF parsing', 'IndexedDB versioning', 'FastAPI, JWT and bcrypt auth', 'Async SQLAlchemy', 'Deployment configuration'],
   lab: 'bunk',
 };
+
+export const KADAISI: Project = {
+  slug: 'kadaisi-parcel', idx: 'S6', name: 'Kadaisi Parcel', kind: 'Systems', hue: '#f2b84b', status: 'Deployed · pre-launch', tone: 'build',
+  tagline: 'Same-day parcel delivery for Chennai: fixed price, a 4-digit code at the door and private phone numbers, told through a scroll-driven 3D night road.',
+  period: 'Nov – Dec 2026',
+  role: 'Builder: product, frontend, database rules and deployment, built with Claude Code and verified by tests. The commits are under my account.',
+  link: { href: 'https://kadaisi-parcel.vercel.app', text: 'kadaisi-parcel.vercel.app' },
+  problem: { headline: 'Sending one parcel across a city means calls, haggling and handing your number to a stranger.', context: ['Senders (people and small shops) need a price before they commit, a rider they can find, and proof the right person received the parcel.'], stakes: [['Personas', 'Sender, rider with own vehicle, receiver without an account', 'doc', 'goals.md']] },
+  constraints: ['The browser is untrusted: Postgres enforces every rule.', 'Contact details are not shown before a rider accepts.', 'Initial JavaScript at most 250 KB gzipped.'],
+  solution: { headline: 'Fixed fares, a live rider map and a delivery code, with the rules in the database.', body: ['Clients read under row-level security and write only through database functions. Riders go on duty with consent and can switch to ghost mode. A delivery closes only with the receiver’s code.', 'The public site is a 3D night road that stages the story of a 60-second film as the visitor scrolls, with a flat video fallback for browsers without WebGL.'], features: [['Fixed quote', 'Fare computed in the database; a test checks it agrees with the website'], ['4-digit handover', 'Wrong codes are counted and the delivery locks'], ['Private contact', 'Phone numbers appear only after acceptance'], ['Installable PWA', 'Works as a website and a home-screen app']] },
+  stack: [
+    { layer: 'Frontend', items: [{ name: 'React 18 + TypeScript + Vite', why: 'Static build with route-level loading.' }, { name: 'Three.js', why: 'The 3D road and story scenes, loaded when needed.' }, { name: 'Leaflet', why: 'Live rider map.' }, { name: 'Tailwind CSS', why: 'Light and dark themes.' }] },
+    { layer: 'Data and rules', items: [{ name: 'Supabase: Auth, Postgres, Realtime', why: 'Row-level security and database functions keep rules in one place.' }] },
+    { layer: 'Quality', items: [{ name: 'Vitest, Playwright, axe', why: 'Unit, real-database security, end-to-end and accessibility tests.' }] },
+  ],
+  languages: ['TypeScript', 'SQL'],
+  spec: [
+    ['Tests', '152 / 152 unit, real-database security and component tests (local)', 'doc', 'TEST_REPORT.md'],
+    ['Initial JavaScript', '104.7 KB gzipped against a 250 KB limit (6 Dec 2026)', 'doc', 'goals.md'],
+    ['Lighthouse (local, mobile)', '17 public pages: performance 96–98, accessibility 100', 'doc', 'TEST_REPORT.md'],
+    ['Database exposure', 'Row-level security on every table; anonymous visitors can run only 3 functions', 'doc', 'blueprint.md'],
+  ],
+  arch: { title: 'Kadaisi Parcel trust boundary', nodes: [
+      { id: 'web', label: 'PWA', sub: 'React · Three.js', detail: 'Public site, booking, rider screens. Treated as untrusted.', col: 0, row: 1 },
+      { id: 'rpc', label: 'Database functions', sub: 'only write path', detail: 'Quote, create shipment, request pickup, advance with code.', col: 1, row: 0 },
+      { id: 'rt', label: 'Realtime', sub: 'presence · status', detail: 'Rider positions, shipment and request updates.', col: 1, row: 2 },
+      { id: 'db', label: 'Postgres', sub: 'row-level security', detail: 'Every table is protected by policy.', col: 2, row: 1 },
+    ], edges: [['web', 'rpc'], ['web', 'rt'], ['rpc', 'db'], ['rt', 'db']] },
+  decisions: [{ q: 'Where do the rules live?', chose: 'In Postgres (RLS and functions).', rejected: 'A custom API server', why: 'One place for auth, realtime and rules, and less to run.' }],
+  hard: [{ problem: 'After delivery the sender stayed connected to the rider, with contact details visible.', approach: 'Found in testing and review, then fixed.', result: 'Contact is tied to an active, accepted delivery.' }],
+  proof: [{ n: 'Live', label: 'public site (checked 7 Dec 2026)', ev: 'ok', src: 'kadaisi-parcel.vercel.app' }, { n: '152', label: 'tests passing locally', ev: 'doc', src: 'TEST_REPORT.md' }],
+  limits: ['Not open for real deliveries: the legal position on goods carriage and the film is still open, and there are no usage numbers yet.', 'No online payment and no monitoring. Smoothness on mid-range phones is still being worked on.'],
+  skills: ['Row-level security design', 'Realtime web apps', '3D web storytelling', 'Progressive Web Apps', 'Accessibility testing', 'Product scoping'],
+};
+
+export const CAMPUS: Project = {
+  slug: 'campus-innovation-os', idx: 'S7', name: 'Campus Innovation OS', kind: 'Systems', hue: '#ff9f68', status: 'Prototype', tone: 'proto',
+  tagline: 'Turns student ideas into verified projects: evidence-backed stages, mentor review and a department view of what is really moving.',
+  period: 'Nov – Dec 2026',
+  role: 'Product and build: PRD, blueprint, web app and 3D landing page, built with Claude Code.',
+  problem: { headline: 'Student work is scattered, projects stall after the prototype, and departments count innovation by hand.', context: ['Evidence sits across GitHub, certificates, spreadsheets and chat groups, with no consistent mentor review.'], stakes: [['Users', 'Students, faculty mentors, department heads, platform administrators', 'doc', 'README']] },
+  constraints: ['Evidence over unsupported claims.', 'Private by default; students control visibility.', 'People verify achievements; AI does not certify them.'],
+  solution: { headline: 'One record from student profile to project outcome.', body: ['Builder profiles, an Idea → Prototype → Validation → Pilot → Launched tracker that requires evidence to advance, and a department dashboard with CSV export.', 'Authorisation is enforced on the server and in the database, not only hidden in the interface.'], features: [['Stage gates', 'Mentors approve, request changes or reject with a reason'], ['Builder profile', 'Skills, projects and evidence with visibility controls'], ['Department Pulse', 'Projects by stage, review turnaround, CSV export']] },
+  stack: [
+    { layer: 'Web', items: [{ name: 'Next.js 14 + TypeScript', why: 'App Router pages and route handlers.' }, { name: 'Tailwind CSS, Recharts, Zod', why: 'Interface, charts and input validation.' }, { name: 'Three.js', why: 'The landing page scene.' }] },
+    { layer: 'Data', items: [{ name: 'Supabase: Auth, Postgres RLS, Storage', why: 'Access enforced next to the data; stage changes go through a database function.' }] },
+  ],
+  languages: ['TypeScript', 'SQL'],
+  spec: [['Local verification', '113 / 113 Vitest, 26 / 26 app end-to-end, 121 / 121 contrast checks (24 Nov 2026)', 'doc', 'MERGED_SITE.md']],
+  arch: { title: 'Campus Innovation OS', nodes: [
+      { id: 'web', label: 'Next.js app', sub: 'role dashboards', detail: 'Student, mentor, department and admin screens.', col: 0, row: 1 },
+      { id: 'rpc', label: 'Stage transition', sub: 'database function', detail: 'Moves a project only through an approved review.', col: 1, row: 0 },
+      { id: 'db', label: 'Postgres', sub: 'RLS', detail: 'Profiles, projects, evidence and history.', col: 2, row: 1 },
+    ], edges: [['web', 'rpc'], ['rpc', 'db'], ['web', 'db']] },
+  decisions: [{ q: 'Who verifies an achievement?', chose: 'A human mentor.', rejected: 'AI certification', why: 'A verification badge is only worth the accountability behind it.' }],
+  hard: [{ problem: 'A tracker is worthless if anyone can move their own project forward.', approach: 'Stage changes require evidence and a mentor decision, applied by a database function.', result: 'The history shows who approved each step.' }],
+  proof: [{ n: '113', label: 'unit tests passing (local, 24 Nov)', ev: 'doc', src: 'MERGED_SITE.md' }],
+  limits: ['Not run against a real Supabase project: without credentials the dashboards use demo data.', 'No pilot department yet.'],
+  skills: ['Product requirements', 'Role-based access', 'Workflow design', 'Next.js', 'Data visualisation'],
+};
