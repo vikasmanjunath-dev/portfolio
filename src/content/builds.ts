@@ -121,7 +121,7 @@ export const CAMPUS: Project = {
     ], edges: [['web', 'rpc'], ['rpc', 'db'], ['web', 'db']] },
   decisions: [{ q: 'Who verifies an achievement?', chose: 'A human mentor.', rejected: 'AI certification', why: 'A verification badge is only worth the accountability behind it.' }],
   hard: [{ problem: 'A tracker is worthless if anyone can move their own project forward.', approach: 'Stage changes require evidence and a mentor decision, applied by a database function.', result: 'The history shows who approved each step.' }],
-  proof: [{ n: '113', label: 'unit tests passing (local, 24 Nov)', ev: 'doc', src: 'MERGED_SITE.md' }],
+  proof: [{ n: '183', label: 'tests passing on a fresh clone', ev: 'ok', src: 'npm test, 8 Dec 2026' }, { n: '26', label: 'app end-to-end tests (local, 24 Nov)', ev: 'doc', src: 'MERGED_SITE.md' }],
   limits: ['Not run against a real Supabase project: without credentials the dashboards use demo data.', 'No pilot department yet.'],
   skills: ['Product requirements', 'Role-based access', 'Workflow design', 'Next.js', 'Data visualisation'],
 };

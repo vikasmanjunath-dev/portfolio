@@ -27,5 +27,5 @@ M1 8/8, M2 0/1, M3 0/1.
 T-004, T-005.
 
 | T-011 | M3 | Add Kadaisi Parcel, Campus Innovation OS, 11 certificates, VYBES source link | P1 | 2 | done | - | 42 e2e, 0 broken links | O3.KR1 |
-| T-012 | M3 | Push missing files in VYBES-LYNK and Campus-Innovation-OS (fresh clone fails type check) | P1 | 1 | blocked | owner | clone + npm ci + typecheck pass | O3.KR1 |
-| T-013 | M3 | Merge and deploy T-011 | P1 | .25 | blocked | owner OK | live pages 200 | O3.KR1 |
+| T-012 | M3 | Push missing files in VYBES-LYNK and Campus-Innovation-OS (fresh clone fails type check) | P1 | 1 | done | - | clone + npm ci + typecheck pass | O3.KR1 |
+| T-013 | M3 | Merge and deploy T-011 | P1 | .25 | done | - | live pages 200 | O3.KR1 |

@@ -276,6 +276,7 @@ export const VYBES: Project = {
     { problem: 'Glass blur dropped panning to about 29 fps with 60 pins.', approach: 'Dropped the backdrop blur while the map is moving.', result: '60 pins: 37-50 fps average, p95 frame 33-50 ms, even in software-rendered headless Chrome.' },
   ],
   proof: [
+    { n: '597', label: 'tests passing on a fresh clone', ev: 'ok', src: 'npm test, 8 Dec 2026' },
     { n: '266', label: 'unit tests', ev: 'doc', src: 'TEST_REPORT.md' },
     { n: '283', label: 'database assertions', ev: 'doc', src: 'TEST_REPORT.md' },
     { n: '24', label: 'end-to-end tests', ev: 'doc', src: 'TEST_REPORT.md' },

@@ -4,3 +4,4 @@
 2026-12-01 | BUG-004 fix, BUG-005 retry | e2e 40/40 local | see git log
 2026-12-01 | merged, deployed 8745a30 | main CI pass 40 tests; 2 live regression tests pass
 2026-12-07 | 2 projects, 11 certificates, PDFs and share images | e2e 42/42, parity 0 mismatches | see git log
+2026-12-08 | deployed T-011; fresh clones: VYBES 597/597, Campus 183/183, both build | site text updated
