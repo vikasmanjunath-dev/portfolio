@@ -196,6 +196,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       tiltEls.forEach((t) => { if (t !== el) { t.style.transform = ''; tiltEls.delete(t); } });
       if (!el || document.documentElement.classList.contains('zen')) return;
       const r = el.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`); el.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`);
       el.style.transform = `rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg) translateZ(0)`; tiltEls.add(el);
     };
     const hv = (e: Event) => { const label = (e as CustomEvent).detail as string | null; ring.classList.toggle('hov', !!label); if (lbl) lbl.textContent = label || ''; };

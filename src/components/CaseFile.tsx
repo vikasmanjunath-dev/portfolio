@@ -8,6 +8,7 @@ import { RUN } from '@/content/run';
 import LabClip from './LabClip';
 const CLIP: Record<string, string> = { finos: 'finos', 'vybes-lynk': 'vybes', akaarai: 'akaar', dueclock: 'clock' };
 import { LAB_META } from '@/content/labmeta';
+import CopyPre from './CopyPre';
 import CaseToc from './CaseToc';
 
 const SECTIONS: [string, string][] = [['problem', 'Problem'], ['solution', 'Solution'], ['architecture', 'Architecture'], ['stack', 'Stack'], ['spec', 'Spec sheet'], ['decisions', 'Decisions'], ['hard', 'Hard problems'], ['proof', 'Proof'], ['run', 'Run it yourself'], ['limits', 'Not proven'], ['skills', 'Skills']];
@@ -104,7 +105,7 @@ export default function CaseFile({ p }: { p: Project }) {
 
           {RUN[p.slug] && (<section className="cs rv" id="run"><span className="mono k">Run it yourself</span>
             <h2>Check it on your own machine.</h2>
-            {RUN[p.slug].cmds.length > 0 && <pre className="code" tabIndex={0}>{RUN[p.slug].cmds.join('\n')}</pre>}
+            {RUN[p.slug].cmds.length > 0 && <CopyPre text={RUN[p.slug].cmds.join('\n')} />}
             <p className="lab-note">{RUN[p.slug].note}</p>
             {RUN[p.slug].repo && <p><a className="pill ghost arrow" href={RUN[p.slug].repo} target="_blank" rel="noopener noreferrer">Open the repository</a></p>}
           </section>)}

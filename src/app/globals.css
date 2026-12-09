@@ -568,3 +568,15 @@ dialog.cg-dlg::backdrop { background: rgba(3, 6, 15, 0.84); }
 .cg-dlg img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
 .cg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
 .cg-bar .fchip:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Patterns borrowed from animated-UI kits (copy button, spotlight card, button sheen), CSS only, no new dependencies */
+.codewrap { position: relative; } .codewrap .code { padding-right: 76px; }
+.copybtn { position: absolute; top: 8px; right: 8px; font: 600 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel); color: var(--dim); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.copybtn:hover, .copybtn:focus-visible { color: var(--ink); border-color: var(--acc); } .copybtn.ok { color: #03060f; background: var(--ok); border-color: var(--ok); }
+.pcard::after, .mini::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--w) 16%, transparent), transparent 60%); }
+.pcard:hover::after, .mini:hover::after { opacity: 1; }
+.pill:not(.ghost):not(.sm) { position: relative; overflow: hidden; }
+.pill:not(.ghost):not(.sm)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+.pill:not(.ghost):not(.sm):hover::after { transform: translateX(120%); }
+html.reduce .pill::after, html.zen .pill::after, html.zen .pcard::after, html.zen .mini::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .pill::after, .pcard::after, .mini::after { display: none; } }

@@ -53,3 +53,13 @@ test('switching to Zen mid-dive clears the 3D scroll styles from the hero (BUG-0
   await expect(page.locator('html')).toHaveClass(/zen/);
   await expect.poll(() => intro.evaluate((e: HTMLElement) => e.style.transform + e.style.opacity + e.style.visibility + e.style.filter)).toBe('');
 });
+
+test('run-it-yourself block has a working copy button', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/work/vybes-lynk/');
+  const btn = page.getByRole('button', { name: 'Copy commands to clipboard' });
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  await expect(btn).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('npm');
+});
