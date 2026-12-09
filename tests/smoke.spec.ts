@@ -101,7 +101,7 @@ test('certificates page filters, searches and opens a certificate image', async 
   await expect(note).toContainText('24 of 74');
   await page.getByLabel('Search certificates').fill('IPL');
   await expect(note).toContainText('1 of 74');
-  await page.getByRole('button', { name: /Open certificate: IPL Auction/ }).click();
+  await page.getByRole('button', { name: /IPL Auction.*Open certificate image/ }).click();
   const dlg = page.getByRole('dialog');
   await expect(dlg.locator('img')).toBeVisible();
   await expect(dlg.locator('img')).toHaveAttribute('alt', /IPL Auction/);

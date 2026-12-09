@@ -60,7 +60,7 @@ export default function CertGallery() {
                 </>
               );
               return c.img
-                ? <button key={c.id} type="button" className="cg-card" onClick={() => setOpen(idx)} aria-label={`Open certificate: ${c.title}, ${c.group}`}>{inner}</button>
+                ? <button key={c.id} type="button" className="cg-card" onClick={() => setOpen(idx)} aria-label={`${c.title} ${c.date ?? 'Date not on the certificate'}. Open certificate image, ${c.group}`}>{inner}</button>
                 : <div key={c.id} className="cg-card cg-static">{inner}</div>;
             })}
           </div>
