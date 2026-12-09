@@ -29,6 +29,11 @@ export default function CertGallery() {
 
   return (
     <>
+      <div className="bento" aria-label="Certificate summary">
+        <div className="bt wide"><b>{CERT_COUNT + COURSE_COUNT}</b><span>certificates, each with its image and date</span></div>
+        <div className="bt"><b>{CERT_COUNT}</b><span>participation, none a win</span></div>
+        <div className="bt"><b>{COURSE_COUNT}</b><span>completed courses</span></div>
+      </div>
       <div className="filters" role="group" aria-label="Filter certificates">
         <button className="fchip" type="button" aria-pressed={k === 'all'} onClick={() => setK('all')}>All · {CERT_COUNT + COURSE_COUNT}</button>
         <button className="fchip" type="button" aria-pressed={k === 'event'} onClick={() => setK('event')}>Participation · {CERT_COUNT}</button>

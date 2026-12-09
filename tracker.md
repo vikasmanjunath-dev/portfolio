@@ -23,6 +23,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
 | T-019 | M3 | scripts/verify.sh: persistent mirror build + all checks | ops | P2 | 1 | ✅ | | 43 passed via script | R-004 |
 | T-020 | M3 | Lighthouse budget for /certificates/ and a new case page | perf | P2 | .5 | ✅ | | local 0.94 and 0.95-1.0, CI run | KR1.2 |
 | T-021 | M3 | UI polish from animated-kit patterns: copy button, card spotlight, button sheen (CSS only, no new deps) | ux | P2 | 2 | ✅ | | 44 e2e pass | KR1.2 |
+| T-022 | M3 | Bento certificate summary + featured card per group; tech marquee before the stack map | ux | P2 | 2 | ✅ | T-021 | 44 e2e pass, previewed | KR1.2 |
 **Progress:** M1 9/9 (100%) · M2 5/5 (100%) · M3 3/4 (T-015 parked) · M4 0/2
 ## Blockers
 | ID | Question | Default |

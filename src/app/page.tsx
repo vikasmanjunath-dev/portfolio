@@ -1,7 +1,7 @@
 import Dive from '@/components/Dive';
 import Labs from '@/components/Labs';
 import Constellation from '@/components/Constellation';
-import { Ticker, Thesis, Work, Method, Decisions, About, Faq } from '@/components/Sections';
+import { Ticker, TechMarquee, Thesis, Work, Method, Decisions, About, Faq } from '@/components/Sections';
 import { Numbers, Writing, Contact } from '@/components/Client';
 import BuildLog from '@/components/BuildLog';
 import Audience from '@/components/Audience';
@@ -16,6 +16,7 @@ export default function Page() {
       <Thesis />
       <Work />
       <Labs />
+      <TechMarquee />
       <Constellation />
       <Numbers />
       <Method />

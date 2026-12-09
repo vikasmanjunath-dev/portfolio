@@ -10,3 +10,4 @@
 2026-12-09 | merged and deployed aa0e415; CI pass; first uptime run pass
 2026-12-09 | verify.sh, LH budget +2 routes | local verify 43 passed | see git log
 2026-12-09 | T-021 copy button, spotlight, sheen | 44 e2e passed
+2026-12-09 | T-022 bento certs + tech marquee | 44 e2e passed, previewed locally
