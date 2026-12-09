@@ -8,3 +8,4 @@
 2026-12-09 | planning files updated to spec; contact-failure test | see tracker
 2026-12-09 | uptime.sh + workflow, check-repos.sh, repo counts refreshed; T-015 experiment rejected (0.91->0.92) | see git log
 2026-12-09 | merged and deployed aa0e415; CI pass; first uptime run pass
+2026-12-09 | verify.sh, LH budget +2 routes | local verify 43 passed | see git log

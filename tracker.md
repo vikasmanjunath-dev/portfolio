@@ -20,7 +20,9 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
 | T-016 | M3 | Uptime alert (free scheduled Actions curl) | ops | P2 | 1 | ✅ | | failing URL fails a run | R-005 |
 | T-017 | M2 | Script: re-run public repo tests, compare to ledger | quality | P2 | 4 | ✅ | | scripts/check-repos.sh exits 0 | KR2.2, R-006 |
 | T-018 | M2 | Contact-failure regression test | test | P1 | .5 | ✅ | | smoke.spec R-001 | R-001 |
-**Progress:** M1 9/9 (100%) · M2 5/5 (100%) · M3 1/2 (T-015 parked) · M4 0/2
+| T-019 | M3 | scripts/verify.sh: persistent mirror build + all checks | ops | P2 | 1 | ✅ | | 43 passed via script | R-004 |
+| T-020 | M3 | Lighthouse budget for /certificates/ and a new case page | perf | P2 | .5 | ✅ | | local 0.94 and 0.95-1.0, CI run | KR1.2 |
+**Progress:** M1 9/9 (100%) · M2 5/5 (100%) · M3 3/4 (T-015 parked) · M4 0/2
 ## Blockers
 | ID | Question | Default |
 |---|---|---|
@@ -36,6 +38,7 @@ D-001, D-002, D-003 (blueprint §14).
 ## Red team 2026-12-09
 No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage silent -> T-016 · numbers rot -> T-017 · failure path untested -> T-018.
 ## Changelog
+- 2026-12-09: audit of 5 new/heavy pages: a11y 1.0, SEO 1.0, perf 0.90-1.0 local; only console error is the local-only analytics 404. T-019, T-020 added.
 - 2026-12-09: T-017 done, found drift (VYBES 597->608, Campus 183->184); T-015 parked: font preload gained 0.01 (noise); T-016 built, schedule starts once on main.
 - 2026-12-01: files created; M1 work.
 - 2026-12-08: M2 content deployed.

@@ -74,6 +74,9 @@ are produced from them with headless Chrome (`--print-to-pdf`), so the PDFs and 
 
 ## Tests and guards (all run in CI)
 
+`scripts/verify.sh` builds and runs everything in a mirror outside iCloud (`--deploy` adds a production deploy). `scripts/uptime.sh` checks the live site; `scripts/check-repos.sh` re-runs the public repos' tests against the counts on the site.
+
+
 ```bash
 npm run test:parity   # 1,400 random cases from the real Python vs the TypeScript ports
 npm run build && npm run test:links   # every internal href, src and #anchor in out/
