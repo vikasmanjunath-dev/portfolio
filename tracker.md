@@ -17,10 +17,10 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
 | T-013 | M2 | Deploy T-011/12 | ops | P1 | .25 | ✅ | | live 200 | KR2.1 |
 | T-014 | M3 | Share /brief/ with 5 recruiters/mentors; record reactions | research | P0 | 2 | 🟥 | owner sends | 5 notes in LOG | KR3.2, A-001 |
 | T-015 | M3 | Case page perf margin: profile LCP, `npm run test:lh` | perf | P2 | 3 | ⏸ | | >=0.85 on CI | KR1.2, R-003 |
-| T-016 | M3 | Uptime alert (free scheduled Actions curl) | ops | P2 | 1 | 🟦 | | failing URL fails a run | R-005 |
+| T-016 | M3 | Uptime alert (free scheduled Actions curl) | ops | P2 | 1 | ✅ | | failing URL fails a run | R-005 |
 | T-017 | M2 | Script: re-run public repo tests, compare to ledger | quality | P2 | 4 | ✅ | | scripts/check-repos.sh exits 0 | KR2.2, R-006 |
 | T-018 | M2 | Contact-failure regression test | test | P1 | .5 | ✅ | | smoke.spec R-001 | R-001 |
-**Progress:** M1 9/9 (100%) · M2 5/5 (100%) · M3 0/2 (T-015 parked) · M4 0/2
+**Progress:** M1 9/9 (100%) · M2 5/5 (100%) · M3 1/2 (T-015 parked) · M4 0/2
 ## Blockers
 | ID | Question | Default |
 |---|---|---|
@@ -41,4 +41,4 @@ No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage s
 - 2026-12-08: M2 content deployed.
 - 2026-12-09: re-baselined to spec: OKRs, ADRs, risks, milestones; old M3 split into M3 measure / M4 domain, domain no longer next.
 ## Next 5
-Merge+deploy (owner OK) · T-016 verify first run · T-014 · B-04 · B-01
+Next: T-014 · B-04 · B-01
