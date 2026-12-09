@@ -1,5 +1,16 @@
 # plan
-M1 Hardening (exit: KR O1.KR1, O1.KR2, O2.KR1 met) -> M2 Domain (O2.KR2, blocked B-01) -> M3 Content (testimonials, screenshots; owner input).
-Critical path: T-001,T-002 -> T-006 merge+deploy -> verify headers live.
-Estimates P50/P90: M1 1h/3h; M2 1h/2d (DNS). Rollback: Vercel instant rollback to previous deployment.
-M1 closed. Next M2 (blocked B-01).
+```mermaid
+flowchart LR
+  M1[M1 Hardening ✅] --> M2[M2 Content ✅/open] --> M3[M3 Measure] --> M4[M4 Domain]
+```
+| M | Goal | Tasks | Exit (testable) | P50/P90 | Risk |
+|---|---|---|---|---|---|
+| M1 | safe, green, live | T-001..T-010 | CI green, 5 headers live | closed 2026-12-01 | - |
+| M2 | current work on site | T-011..T-013, T-017, T-018 | 11 case files live; numbers dated | 2h/3h | R-006 |
+| M3 | learn if it works | T-014..T-016 | 30 days of analytics; 5 reactions; uptime alert | 30d/45d | A-001 |
+| M4 | own domain, proof by others | T-004, T-005 | HTTPS on domain; >=1 permitted quote | 1h/2d | B-01 |
+**Critical path:** T-014 (distribution) -> 30-day data -> kill/pivot check 2027-02-28. Parallel: T-015, T-016, T-017.
+**Release:** branch -> CI -> merge -> deploy -> curl + live tests. Comms: LinkedIn post at M2 close (owner).
+**Budget:** 0 money; owner ~2 h/week; +20% buffer on P90.
+**Ready:** acceptance and trace written. **Done:** CI green, seen live, recorded.
+**Change control:** milestone slip >20% -> ADR + replan.

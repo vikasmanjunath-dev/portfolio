@@ -108,3 +108,13 @@ test('certificates page filters, searches and opens a certificate image', async 
   await page.keyboard.press('Escape');
   await expect(dlg).toBeHidden();
 });
+
+test('contact form failure tells the visitor to email instead (R-001)', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('vm.zen', '1'));
+  await page.route('https://formsubmit.co/**', (r) => r.fulfill({ status: 500, contentType: 'application/json', body: '{"success":"false"}' }));
+  await page.goto('/#contact');
+  const form = page.locator('form').filter({ hasText: 'Send message' });
+  for (const el of await form.locator('input[required], textarea[required]').all()) await el.fill((await el.getAttribute('type')) === 'email' ? 'a@example.com' : 'test');
+  await form.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'Could not send' })).toBeVisible();
+});

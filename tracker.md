@@ -1,31 +1,42 @@
 # tracker
-| ID | M | Task | Pri | Est(h) | Status | Deps | Acceptance | KR |
-|---|---|---|---|---|---|---|---|---|
-| T-001 | M1 | Fix Lighthouse CI failure (BUG-001) | P0 | 1 | done | - | local perf >= 0.8 | O1.KR2 |
-| T-002 | M1 | Security headers on Vercel (BUG-002) | P0 | 1 | done | - | tests/security.spec.ts | O2.KR1 |
-| T-003 | M1 | Secret scan, npm audit | P1 | .5 | done | - | 0 vulns, no keys | O2.KR1 |
-| T-004 | M2 | Point custom domain; update SITE_URL, robots, sitemap | P1 | 1 | blocked | B-01 | HTTPS 200 | O2.KR2 |
-| T-005 | M3 | Testimonials, secondary screenshots | P2 | 2 | blocked | owner content | rendered with permission | O3.KR1 |
-| T-006 | M1 | Merge hardening, CI green, deploy, curl -I | P0 | .5 | done | - | CI green + headers live | O1.KR1 |
-| T-007 | M1 | Phone-width audit of all sitemap routes (tests/routes.spec.ts) | P1 | .5 | done | - | 20/20 pass | O1.KR1 |
-| T-008 | M1 | Evidence table a11y (BUG-003); CI on hardening pushes | P1 | .5 | done | - | Lighthouse a11y 1.0 on /evidence/ | O1.KR2 |
-| T-009 | M1 | Merge T-007, T-008, T-010 to main and deploy | P1 | .25 | done | - | live a11y 1.0 | O1.KR2 |
-
-| T-010 | M1 | Fix BUG-004 (hero styles survive Zen) | P0 | .5 | done | - | regression test | O1.KR2 |
-
+Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
+| ID | M | Task | Type | Pri | Est(h) | Status | Deps | Acceptance | Traces |
+|---|---|---|---|---|---|---|---|---|---|
+| T-001 | M1 | Lighthouse CI fix (BUG-001) | bug | P0 | 1 | ✅ | | budget passes | KR1.2 |
+| T-002 | M1 | Vercel security headers (BUG-002) | sec | P0 | 1 | ✅ | | tests/security.spec.ts | KR1.1 |
+| T-003 | M1 | Secret scan, npm audit | sec | P1 | .5 | ✅ | | 0 vulns, no keys | KR1.1 |
+| T-004 | M4 | Custom domain; SITE_URL, robots, sitemap | ops | P2 | 1 | 🟥 | B-01 | HTTPS 200 | KR3.1 |
+| T-005 | M4 | Testimonials, secondary screenshots | content | P2 | 2 | 🟥 | owner | permission:true renders | KR2.2 |
+| T-006 | M1 | Merge, CI, deploy hardening | ops | P0 | .5 | ✅ | | headers live | KR1.1 |
+| T-007 | M1 | Phone-width route audit | test | P1 | .5 | ✅ | | tests/routes.spec.ts | KR1.1 |
+| T-008 | M1 | Evidence table a11y (BUG-003) | bug | P1 | .5 | ✅ | | a11y 1.0 | KR1.2 |
+| T-009 | M1 | Deploy T-007/8/10 | ops | P1 | .25 | ✅ | | live tests | KR1.1 |
+| T-010 | M1 | Zen leftover styles (BUG-004) | bug | P0 | .5 | ✅ | | regression test | KR1.2 |
+| T-011 | M2 | 2 projects, 11 certificates | content | P1 | 2 | ✅ | | 0 broken links | KR2.1 |
+| T-012 | M2 | VYBES/Campus clone builds | quality | P1 | 1 | ✅ | | 597 and 183 pass | KR2.2 |
+| T-013 | M2 | Deploy T-011/12 | ops | P1 | .25 | ✅ | | live 200 | KR2.1 |
+| T-014 | M3 | Share /brief/ with 5 recruiters/mentors; record reactions | research | P0 | 2 | ⬜ | owner sends | 5 notes in LOG | KR3.2, A-001 |
+| T-015 | M3 | Case page perf margin: profile LCP, `npm run test:lh` | perf | P2 | 3 | ⬜ | | >=0.85 on CI | KR1.2, R-003 |
+| T-016 | M3 | Uptime alert (free scheduled Actions curl) | ops | P2 | 1 | ⬜ | | failing URL fails a run | R-005 |
+| T-017 | M2 | Script: re-run public repo tests, compare to ledger | quality | P2 | 4 | ⬜ | | scripts/check-repos.sh exits 0 | KR2.2, R-006 |
+| T-018 | M2 | Contact-failure regression test | test | P1 | .5 | ✅ | | smoke.spec R-001 | R-001 |
+**Progress:** M1 9/9 (100%) · M2 4/5 (80%) · M3 0/3 · M4 0/2
 ## Blockers
-B-01 Which domain, and may money be spent? Default: stay on vikas-manjunath.vercel.app.
-B-02 Enable Vercel Analytics in dashboard? Default: yes.
-B-03 Phone number is in this public repo and on /print/resume/. Keep? Default: keep (unchanged).
-## Progress
-M1 8/8, M2 0/1, M3 0/1.
+| ID | Question | Default |
+|---|---|---|
+| B-01 | Which domain; spend money? | keep vercel.app |
+| B-03 | Keep phone number in public repo and print résumé? | remove from site, keep in sent applications |
+| B-04 | Connect the GitHub repo to Vercel so main auto-deploys? | yes |
+B-02 closed 2026-12-09: analytics script served (200) [A: owner confirm data shows].
+## Decisions
+D-001, D-002, D-003 (blueprint §14).
+## Risk log
+2026-12-09: R-005..R-007 opened.
+## Red team 2026-12-09
+No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage silent -> T-016 · numbers rot -> T-017 · failure path untested -> T-018.
 ## Changelog
-2026-12-01: files created; T-001..T-003 done.
-2026-12-01: T-007, T-008 done; all 20 routes audited (a11y, SEO).
-2026-12-01: T-010 done (real user bug found by the audit).
-## Next
-T-004, T-005.
-
-| T-011 | M3 | Add Kadaisi Parcel, Campus Innovation OS, 11 certificates, VYBES source link | P1 | 2 | done | - | 42 e2e, 0 broken links | O3.KR1 |
-| T-012 | M3 | Push missing files in VYBES-LYNK and Campus-Innovation-OS (fresh clone fails type check) | P1 | 1 | done | - | clone + npm ci + typecheck pass | O3.KR1 |
-| T-013 | M3 | Merge and deploy T-011 | P1 | .25 | done | - | live pages 200 | O3.KR1 |
+- 2026-12-01: files created; M1 work.
+- 2026-12-08: M2 content deployed.
+- 2026-12-09: re-baselined to spec: OKRs, ADRs, risks, milestones; old M3 split into M3 measure / M4 domain, domain no longer next.
+## Next 5
+T-014 · T-016 · T-015 · T-017 · B-04
