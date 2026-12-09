@@ -15,17 +15,18 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
 | T-011 | M2 | 2 projects, 11 certificates | content | P1 | 2 | ✅ | | 0 broken links | KR2.1 |
 | T-012 | M2 | VYBES/Campus clone builds | quality | P1 | 1 | ✅ | | 597 and 183 pass | KR2.2 |
 | T-013 | M2 | Deploy T-011/12 | ops | P1 | .25 | ✅ | | live 200 | KR2.1 |
-| T-014 | M3 | Share /brief/ with 5 recruiters/mentors; record reactions | research | P0 | 2 | ⬜ | owner sends | 5 notes in LOG | KR3.2, A-001 |
-| T-015 | M3 | Case page perf margin: profile LCP, `npm run test:lh` | perf | P2 | 3 | ⬜ | | >=0.85 on CI | KR1.2, R-003 |
-| T-016 | M3 | Uptime alert (free scheduled Actions curl) | ops | P2 | 1 | ⬜ | | failing URL fails a run | R-005 |
-| T-017 | M2 | Script: re-run public repo tests, compare to ledger | quality | P2 | 4 | ⬜ | | scripts/check-repos.sh exits 0 | KR2.2, R-006 |
+| T-014 | M3 | Share /brief/ with 5 recruiters/mentors; record reactions | research | P0 | 2 | 🟥 | owner sends | 5 notes in LOG | KR3.2, A-001 |
+| T-015 | M3 | Case page perf margin: profile LCP, `npm run test:lh` | perf | P2 | 3 | ⏸ | | >=0.85 on CI | KR1.2, R-003 |
+| T-016 | M3 | Uptime alert (free scheduled Actions curl) | ops | P2 | 1 | 🟦 | | failing URL fails a run | R-005 |
+| T-017 | M2 | Script: re-run public repo tests, compare to ledger | quality | P2 | 4 | ✅ | | scripts/check-repos.sh exits 0 | KR2.2, R-006 |
 | T-018 | M2 | Contact-failure regression test | test | P1 | .5 | ✅ | | smoke.spec R-001 | R-001 |
-**Progress:** M1 9/9 (100%) · M2 4/5 (80%) · M3 0/3 · M4 0/2
+**Progress:** M1 9/9 (100%) · M2 5/5 (100%) · M3 0/2 (T-015 parked) · M4 0/2
 ## Blockers
 | ID | Question | Default |
 |---|---|---|
 | B-01 | Which domain; spend money? | keep vercel.app |
 | B-03 | Keep phone number in public repo and print résumé? | remove from site, keep in sent applications |
+| B-05 | T-014: who will you send /brief/ to? Draft in plan.md | 5 people this week |
 | B-04 | Connect the GitHub repo to Vercel so main auto-deploys? | yes |
 B-02 closed 2026-12-09: analytics script served (200) [A: owner confirm data shows].
 ## Decisions
@@ -35,8 +36,9 @@ D-001, D-002, D-003 (blueprint §14).
 ## Red team 2026-12-09
 No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage silent -> T-016 · numbers rot -> T-017 · failure path untested -> T-018.
 ## Changelog
+- 2026-12-09: T-017 done, found drift (VYBES 597->608, Campus 183->184); T-015 parked: font preload gained 0.01 (noise); T-016 built, schedule starts once on main.
 - 2026-12-01: files created; M1 work.
 - 2026-12-08: M2 content deployed.
 - 2026-12-09: re-baselined to spec: OKRs, ADRs, risks, milestones; old M3 split into M3 measure / M4 domain, domain no longer next.
 ## Next 5
-T-014 · T-016 · T-015 · T-017 · B-04
+Merge+deploy (owner OK) · T-016 verify first run · T-014 · B-04 · B-01

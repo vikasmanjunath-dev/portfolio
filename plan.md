@@ -10,6 +10,7 @@ flowchart LR
 | M3 | learn if it works | T-014..T-016 | 30 days of analytics; 5 reactions; uptime alert | 30d/45d | A-001 |
 | M4 | own domain, proof by others | T-004, T-005 | HTTPS on domain; >=1 permitted quote | 1h/2d | B-01 |
 **Critical path:** T-014 (distribution) -> 30-day data -> kill/pivot check 2027-02-28. Parallel: T-015, T-016, T-017.
+**T-014 draft:** "I am looking for internships. Could you spend 30 seconds on vikas-manjunath.vercel.app/brief/ and tell me the one thing that is unclear or unconvincing?"
 **Release:** branch -> CI -> merge -> deploy -> curl + live tests. Comms: LinkedIn post at M2 close (owner).
 **Budget:** 0 money; owner ~2 h/week; +20% buffer on P90.
 **Ready:** acceptance and trace written. **Done:** CI green, seen live, recorded.

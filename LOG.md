@@ -6,3 +6,4 @@
 2026-12-07 | 2 projects, 11 certificates, PDFs and share images | e2e 42/42, parity 0 mismatches | see git log
 2026-12-08 | deployed T-011; fresh clones: VYBES 597/597, Campus 183/183, both build | site text updated
 2026-12-09 | planning files updated to spec; contact-failure test | see tracker
+2026-12-09 | uptime.sh + workflow, check-repos.sh, repo counts refreshed; T-015 experiment rejected (0.91->0.92) | see git log
