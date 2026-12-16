@@ -593,3 +593,8 @@ html.reduce .ticker.rev .ticker-track, html.zen .ticker.rev .ticker-track { anim
 
 @media (pointer: coarse) { .copybtn { min-height: 44px; min-width: 64px; top: 4px; right: 4px; } .codewrap .code { padding-right: 84px; } }
 .sr-only-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.mq { position: relative; } .mq.paused .ticker-track { animation-play-state: paused; }
+.mq-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); z-index: 2; font: 600 .66rem var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; min-height: 28px; border-radius: 999px; border: 1px solid var(--line2); background: var(--bg2); color: var(--dim); cursor: pointer; }
+.mq-btn:hover, .mq-btn:focus-visible { color: var(--ink); border-color: var(--acc); } @media (pointer: coarse) { .mq-btn { min-height: 44px; min-width: 64px; } }
+html.reduce .mq-btn, html.zen .mq-btn { display: none; } @media (prefers-reduced-motion: reduce) { .mq-btn { display: none; } }

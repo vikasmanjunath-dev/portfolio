@@ -25,6 +25,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
 | T-021 | M3 | UI polish from animated-kit patterns: copy button, card spotlight, button sheen (CSS only, no new deps) | ux | P2 | 2 | ✅ | | 44 e2e pass | KR1.2 |
 | T-022 | M3 | Bento certificate summary + featured card per group; tech marquee before the stack map | ux | P2 | 2 | ✅ | T-021 | 44 e2e pass, previewed | KR1.2 |
 | T-023 | M3 | Production audit of T-021/T-022: sharp-only featured certs, copy-button fallback + 44px touch + status role, hover effects gated to hover devices, marquee label contrast (home a11y 0.97→1), bento reserve | qa | P1 | 3 | ✅ | T-022 | 46 e2e pass; LH light+dark on 4 pages | KR1.2 |
+| T-024 | M3 | Visible pause control on both marquees (WCAG 2.2.2) | a11y | P1 | 1 | ✅ | T-023 | 47 e2e pass; home a11y 1.0 | KR1.2 |
 **Progress:** M1 9/9 (100%) · M2 5/5 (100%) · M3 3/4 (T-015 parked) · M4 0/2
 ## Blockers
 | ID | Question | Default |

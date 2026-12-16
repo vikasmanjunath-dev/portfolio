@@ -12,3 +12,4 @@
 2026-12-09 | T-021 copy button, spotlight, sheen | 44 e2e passed
 2026-12-09 | T-022 bento certs + tech marquee | 44 e2e passed, previewed locally
 2026-12-16 | T-023 audit+fixes of recent UI | 46 e2e passed; LH light/dark a11y 1.0
+2026-12-16 | T-024 marquee pause button | 47 e2e passed

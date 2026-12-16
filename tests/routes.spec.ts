@@ -81,3 +81,13 @@ test('only sharp certificate images are featured', async ({ page }) => {
   for (const i of await feats.all()) expect(await i.getAttribute('width')).toBeTruthy();
   expect(await page.evaluate(() => [...document.querySelectorAll('.cg-card.feat img')].every((i) => Number(i.getAttribute('width')) >= 700))).toBe(true);
 });
+
+test('marquee pause button stops and resumes the strip', async ({ page }) => {
+  await page.goto('/');
+  const btn = page.getByRole('button', { name: 'Pause technology strip' });
+  await btn.scrollIntoViewIfNeeded(); await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.ticker.rev .ticker-track')!).animationPlayState)).toBe('paused');
+  await btn.click();
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.ticker.rev .ticker-track')!).animationPlayState)).toBe('running');
+});

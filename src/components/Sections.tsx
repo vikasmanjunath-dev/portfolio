@@ -3,18 +3,19 @@ import { CERT_COUNT, COURSE_COUNT, CERT_IMAGES } from '@/content/certs';
 import { PRINCIPLES, TECH, METHOD, TIMELINE, EDU, COURSEWORK, FAQ } from '@/content/site';
 import { Ev, Rich, Split, Legend } from './bits';
 import type { CSSProperties } from 'react';
+import Marquee from './Marquee';
 
 const wv = (hue: string) => ({ ['--w' as string]: hue } as CSSProperties);
 
 export function TechMarquee() {
   const row = TECH.map((t) => <span key={t.id}><b>{t.name}</b> <em>{t.cat}</em><i /></span>);
-  return <div className="ticker rev" aria-hidden="true"><div className="ticker-track">{row}{row}</div></div>;
+  return <Marquee rev label="technology strip">{row}</Marquee>;
 }
 
 export function Ticker() {
   const items = ['FIN-OS · 120 pages · 90 calculators · 1,655 tests', 'VYBES LYNK · 283 database assertions · per-viewer privacy', 'AkaarAI · 0 accuracy claims without a test set', 'DueClock · 750 tests · 30/30 mutants killed', 'Secondary · OnlyMeta · RELAY AI · Nifty Analyser · Syndicate · BunkBudget'];
   const row = items.map((t, i) => <span key={i}><b>{t.split(' · ')[0]}</b> {t.split(' · ').slice(1).join(' · ')}<i /></span>);
-  return <div className="ticker" aria-hidden="true"><div className="ticker-track">{row}{row}</div></div>;
+  return <Marquee label="proof ticker">{row}</Marquee>;
 }
 
 export function Thesis() {
