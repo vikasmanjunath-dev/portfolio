@@ -57,9 +57,27 @@ test('switching to Zen mid-dive clears the 3D scroll styles from the hero (BUG-0
 test('run-it-yourself block has a working copy button', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/work/vybes-lynk/');
-  const btn = page.getByRole('button', { name: 'Copy commands to clipboard' });
+  const btn = page.getByRole('button', { name: /^Copy commands/ });
   await btn.scrollIntoViewIfNeeded();
   await btn.click();
-  await expect(btn).toHaveText('Copied');
+  await expect(page.getByRole('status').filter({ hasText: 'Copied' })).toBeAttached();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('npm');
+});
+
+test('copy button falls back to selecting the text when the clipboard is blocked', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('blocked')) } }); });
+  await page.goto('/work/vybes-lynk/');
+  const btn = page.getByRole('button', { name: /^Copy commands/ });
+  await btn.scrollIntoViewIfNeeded(); await btn.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Copy blocked' })).toBeAttached();
+  expect(await page.evaluate(() => window.getSelection()?.toString() ?? '')).toContain('npm');
+});
+
+test('only sharp certificate images are featured', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/certificates/');
+  const feats = page.locator('.cg-card.feat img');
+  expect(await feats.count()).toBeGreaterThan(0);
+  for (const i of await feats.all()) expect(await i.getAttribute('width')).toBeTruthy();
+  expect(await page.evaluate(() => [...document.querySelectorAll('.cg-card.feat img')].every((i) => Number(i.getAttribute('width')) >= 700))).toBe(true);
 });

@@ -1,15 +1,24 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+
+type S = 'idle' | 'ok' | 'fail';
 
 export default function CopyPre({ text }: { text: string }) {
-  const [done, setDone] = useState(false);
+  const [s, setS] = useState<S>('idle');
+  const pre = useRef<HTMLPreElement>(null);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1600); } catch { /* clipboard blocked */ }
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { /* blocked or insecure context */ }
+    if (!ok && pre.current) { // fallback: select the text so Ctrl/Cmd+C works
+      const r = document.createRange(); r.selectNodeContents(pre.current); const sel = window.getSelection(); sel?.removeAllRanges(); sel?.addRange(r);
+    }
+    setS(ok ? 'ok' : 'fail'); setTimeout(() => setS('idle'), 2200);
   };
   return (
     <div className="codewrap">
-      <pre className="code" tabIndex={0}>{text}</pre>
-      <button type="button" className={`copybtn${done ? ' ok' : ''}`} onClick={copy} aria-label="Copy commands to clipboard"><span aria-live="polite">{done ? 'Copied' : 'Copy'}</span></button>
+      <pre className="code" tabIndex={0} ref={pre}>{text}</pre>
+      <button type="button" className={`copybtn${s === 'ok' ? ' ok' : ''}`} onClick={copy}>Copy<span className="sr-only-live"> commands to clipboard</span></button>
+      <span className="sr-only-live" role="status">{s === 'ok' ? 'Copied to clipboard' : s === 'fail' ? 'Copy blocked. Text selected: press Ctrl or Command C' : ''}</span>
     </div>
   );
 }

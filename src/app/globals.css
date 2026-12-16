@@ -574,19 +574,22 @@ dialog.cg-dlg::backdrop { background: rgba(3, 6, 15, 0.84); }
 .copybtn { position: absolute; top: 8px; right: 8px; font: 600 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel); color: var(--dim); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
 .copybtn:hover, .copybtn:focus-visible { color: var(--ink); border-color: var(--acc); } .copybtn.ok { color: #03060f; background: var(--ok); border-color: var(--ok); }
 .pcard::after, .mini::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--w) 16%, transparent), transparent 60%); }
-.pcard:hover::after, .mini:hover::after { opacity: 1; }
+@media (hover: hover) { .pcard:hover::after, .mini:hover::after { opacity: 1; } }
 .pill:not(.ghost):not(.sm) { position: relative; overflow: hidden; }
 .pill:not(.ghost):not(.sm)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
-.pill:not(.ghost):not(.sm):hover::after { transform: translateX(120%); }
+@media (hover: hover) { .pill:not(.ghost):not(.sm):hover::after { transform: translateX(120%); } }
 html.reduce .pill::after, html.zen .pill::after, html.zen .pcard::after, html.zen .mini::after { display: none; }
 @media (prefers-reduced-motion: reduce) { .pill::after, .pcard::after, .mini::after { display: none; } }
 
 /* Tech marquee (reverse direction) and bento certificates */
 .ticker.rev .ticker-track { animation-direction: reverse; animation-duration: 90s; } .ticker.rev { padding-block: 12px; }
-.ticker.rev span { font: 500 .95rem var(--mono); gap: 14px; } .ticker.rev em { font-style: normal; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); opacity: .7; } .ticker.rev span i { margin-left: 34px; width: 5px; height: 5px; }
+.ticker.rev span { font: 500 .95rem var(--mono); gap: 14px; } .ticker.rev em { font-style: normal; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); } .ticker.rev span i { margin-left: 34px; width: 5px; height: 5px; }
 html.reduce .ticker.rev .ticker-track, html.zen .ticker.rev .ticker-track { animation: none; } @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
-.bento { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-top: 24px; } .bt { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); min-height: 120px; }
+.bento { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-top: 24px; } .bento { min-height: 132px; } .bt { contain: layout paint; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); min-height: 132px; }
 .bt b { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; color: var(--head); } .bt span { font-size: .82rem; color: var(--dim); } .bt.wide { background: linear-gradient(135deg, var(--panel2), var(--panel)); }
 .cg-grid { grid-auto-flow: dense; }
-@media (min-width: 760px) { .cg-grid > .cg-card:first-child:not(:nth-last-child(-n+2)) { grid-column: span 2; grid-row: span 2; } .cg-grid > .cg-card:first-child:not(:nth-last-child(-n+2)) .cg-th, .cg-grid > .cg-card:first-child:not(:nth-last-child(-n+2)) .cg-ph { aspect-ratio: auto; flex: 1; min-height: 0; } .cg-grid > .cg-card:first-child:not(:nth-last-child(-n+2)) .cg-t { font-size: 1.05rem; } }
+@media (min-width: 760px) { .cg-grid > .cg-card.feat { grid-column: span 2; grid-row: span 2; } .cg-grid > .cg-card.feat .cg-th, .cg-grid > .cg-card.feat .cg-ph { aspect-ratio: auto; flex: 1; min-height: 0; } .cg-grid > .cg-card.feat .cg-t { font-size: 1.05rem; } }
 @media (max-width: 560px) { .bento { grid-template-columns: 1fr 1fr; } .bt.wide { grid-column: 1 / -1; } }
+
+@media (pointer: coarse) { .copybtn { min-height: 44px; min-width: 64px; top: 4px; right: 4px; } .codewrap .code { padding-right: 84px; } }
+.sr-only-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

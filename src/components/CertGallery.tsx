@@ -51,6 +51,7 @@ export default function CertGallery() {
           </div>
           <div className="cg-grid">
             {g.map((c) => {
+              const feat = g.length >= 3 && c === g.find((x) => (x.w ?? 0) >= 700); // featured only if the image is sharp at double width
               const idx = rows.indexOf(c);
               const inner = (
                 <>
@@ -60,7 +61,7 @@ export default function CertGallery() {
                 </>
               );
               return c.img
-                ? <button key={c.id} type="button" className="cg-card" onClick={() => setOpen(idx)} aria-label={`${c.title} ${c.date ?? 'Date not on the certificate'}. Open certificate image, ${c.group}`}>{inner}</button>
+                ? <button key={c.id} type="button" className={`cg-card${feat ? ' feat' : ''}`} onClick={() => setOpen(idx)} aria-label={`${c.title} ${c.date ?? 'Date not on the certificate'}. Open certificate image, ${c.group}`}>{inner}</button>
                 : <div key={c.id} className="cg-card cg-static">{inner}</div>;
             })}
           </div>
