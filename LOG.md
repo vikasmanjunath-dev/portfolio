@@ -14,3 +14,4 @@
 2026-12-16 | T-023 audit+fixes of recent UI | 46 e2e passed; LH light/dark a11y 1.0
 2026-12-16 | T-024 marquee pause button | 47 e2e passed
 2026-12-18 | update pass: reconciled tracker; no agent-executable work left
+2026-12-18 | B-03 closed: owner keeps phone number public

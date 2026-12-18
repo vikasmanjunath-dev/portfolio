@@ -31,7 +31,6 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
 | ID | Question | Default |
 |---|---|---|
 | B-01 | Which domain; spend money? | keep vercel.app |
-| B-03 | Keep phone number in public repo and print résumé? | remove from site, keep in sent applications |
 | B-05 | T-014: who will you send /brief/ to? Draft in plan.md | 5 people this week |
 | B-04 | Connect the GitHub repo to Vercel so main auto-deploys? | yes |
 B-02 closed 2026-12-09: analytics script served (200) [A: owner confirm data shows].
@@ -42,6 +41,7 @@ D-001, D-002, D-003 (blueprint §14).
 ## Red team 2026-12-09
 No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage silent -> T-016 · numbers rot -> T-017 · failure path untested -> T-018.
 ## Changelog
+- 2026-12-18: B-03 decided by owner: keep the phone number on the site and in the public repo. Closed; no change.
 - 2026-12-18: update pass. Reconciled with repo: main = hardening = live = d63cbd3, CI + Uptime green, 47 e2e. Progress line recomputed (was stale). All remaining items need the owner (B-01/03/04/05); backlog of agent work is empty.
 - 2026-12-16: audit found 5 defects in new UI (blurry featured cert, silent copy failure, 26px touch target, sticky hover on touch, 3.88:1 marquee labels). Fixed. Known, accepted: certificates CLS 0.033 (<0.1) from font swap above the tiles; home perf 0.5-0.8 is the 3D hero (budget 0.4).
 - 2026-12-09: reviewed Vengeance UI, Animate UI, Forge UI, Uiverse (UI Lora not findable). All are React+Tailwind+Motion kits; site has neither, so patterns were ported as CSS to protect Lighthouse budgets. T-021.
@@ -51,4 +51,4 @@ No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage s
 - 2026-12-08: M2 content deployed.
 - 2026-12-09: re-baselined to spec: OKRs, ADRs, risks, milestones; old M3 split into M3 measure / M4 domain, domain no longer next.
 ## Next 5
-1 T-014 send /brief/ (owner, B-05) · 2 B-03 phone number decision · 3 B-04 Vercel Git auto-deploy · 4 B-01 domain · 5 T-005 testimonials (owner). No agent-executable P0/P1 left; extra work is new scope.
+1 T-014 send /brief/ (owner, B-05) · 2 B-04 Vercel Git auto-deploy · 3 B-01 domain · 4 T-005 testimonials (owner). No agent-executable P0/P1 left; extra work is new scope.
