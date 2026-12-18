@@ -15,3 +15,4 @@
 2026-12-16 | T-024 marquee pause button | 47 e2e passed
 2026-12-18 | update pass: reconciled tracker; no agent-executable work left
 2026-12-18 | B-03 closed: owner keeps phone number public
+2026-12-18 | T-025 CLS 0 via fallback font | 47 e2e passed

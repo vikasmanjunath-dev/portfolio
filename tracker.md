@@ -26,7 +26,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked
 | T-022 | M3 | Bento certificate summary + featured card per group; tech marquee before the stack map | ux | P2 | 2 | ✅ | T-021 | 44 e2e pass, previewed | KR1.2 |
 | T-023 | M3 | Production audit of T-021/T-022: sharp-only featured certs, copy-button fallback + 44px touch + status role, hover effects gated to hover devices, marquee label contrast (home a11y 0.97→1), bento reserve | qa | P1 | 3 | ✅ | T-022 | 46 e2e pass; LH light+dark on 4 pages | KR1.2 |
 | T-024 | M3 | Visible pause control on both marquees (WCAG 2.2.2) | a11y | P1 | 1 | ✅ | T-023 | 47 e2e pass; home a11y 1.0 | KR1.2 |
-**Progress:** M1 8/8 (100%) · M2 5/5 (100%) · M3 7/9 (78%; T-014 blocked B-05, T-015 parked) · M4 0/2 (blocked B-01, owner)
+| T-025 | M3 | CLS to 0: metric-matched serif fallback font | perf | P1 | 1 | ✅ | T-023 | local LH CLS 0 on /, /brief/, /certificates/ (was 0.033); 47 e2e | KR1.2 |
+**Progress:** M1 8/8 (100%) · M2 5/5 (100%) · M3 8/10 (80%; T-014 blocked B-05, T-015 parked) · M4 0/2 (blocked B-01, owner)
 ## Blockers
 | ID | Question | Default |
 |---|---|---|
@@ -41,6 +42,7 @@ D-001, D-002, D-003 (blueprint §14).
 ## Red team 2026-12-09
 No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage silent -> T-016 · numbers rot -> T-017 · failure path untested -> T-018.
 ## Changelog
+- 2026-12-18: live LH (mobile): a11y/best/SEO 1.0 on 6 pages; perf 0.98-1.0 except / at 0.75 (3D hero, TBT ~520 ms, deliberate trade-off, already idle-loaded with fps guard). Fixed CLS 0.033→0 with fallback font metrics (T-025).
 - 2026-12-18: B-03 decided by owner: keep the phone number on the site and in the public repo. Closed; no change.
 - 2026-12-18: update pass. Reconciled with repo: main = hardening = live = d63cbd3, CI + Uptime green, 47 e2e. Progress line recomputed (was stale). All remaining items need the owner (B-01/03/04/05); backlog of agent work is empty.
 - 2026-12-16: audit found 5 defects in new UI (blurry featured cert, silent copy failure, 26px touch target, sticky hover on touch, 3.88:1 marquee labels). Fixed. Known, accepted: certificates CLS 0.033 (<0.1) from font swap above the tiles; home perf 0.5-0.8 is the 3D hero (budget 0.4).

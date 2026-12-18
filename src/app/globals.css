@@ -1,3 +1,5 @@
+/* Metric-matched fallback so the headline swap to Instrument Serif does not move the page (CLS) */
+@font-face { font-family: 'Instrument Serif Fallback'; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'); size-adjust: 85%; ascent-override: 116.4%; descent-override: 36.5%; line-gap-override: 0%; }
 /* ───────────── Tokens ───────────── */
 :root {
   --bg: #03060f; --bg2: #070c1c; --bg3: #0a1030;
@@ -8,7 +10,7 @@
   --w: var(--lime); /* the "world" colour of the current project */
   --ok: #7dffb2; --doc: #9db1e8; --self: #ffc247;
   --r: 14px; --r2: 22px; --gut: clamp(16px, 4vw, 56px); --max: 1320px;
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --serif: 'Instrument Serif', 'Instrument Serif Fallback', 'Times New Roman', serif;
   --sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
