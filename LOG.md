@@ -16,3 +16,4 @@
 2026-12-18 | update pass: reconciled tracker; no agent-executable work left
 2026-12-18 | B-03 closed: owner keeps phone number public
 2026-12-18 | T-025 CLS 0 via fallback font | 47 e2e passed
+2026-12-20 | Geist fallback font tried (Arial-matched): CLS worse (0.04-0.10 vs 0-0.016), reverted. Live audit after serif fix: CLS 0 on /, /brief/, /certificates/; parity essay 0.016 accepted
