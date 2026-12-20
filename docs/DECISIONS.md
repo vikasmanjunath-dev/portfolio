@@ -34,7 +34,7 @@ Next free: D-006.
 | B-05 | Who receives /brief/ (T-014)? | 5 recruiters or mentors this week | KR3 has no data; kill/pivot check 2027-02-28 |
 | OQ-01 | FormSubmit and Vercel Analytics retention terms | Read both, record in DPS | Privacy statement incomplete |
 | OQ-02 | Is 2FA on GitHub and Vercel? | Confirm and tick A-003 | TH-05 unproven |
-| OQ-03 | Is production the same build as main? | Run `scripts/uptime.sh`, compare a hash | R-007 |
+| OQ-03 | Is production the same build as main? | Partly answered 2026-12-20: `uptime.sh` ok (6 URLs, 5 headers); live `/evidence.json` has the same 169 claims and 14/153/2 split as the local build. No build hash compared. `origin/main` is 570a9e6, `origin/hardening` a282a3a (ahead by log-only commits); local HEAD 60039b8 is unpushed | R-007 |
 
 ## Document control
 | Version | Date | Author | Change |

@@ -28,7 +28,7 @@ Other documents link here for counts. Do not copy these numbers elsewhere.
 | React / React DOM | 19.3.1 | browser |
 | Three.js | 0.187.0 | browser |
 | Node | 24.15.0 local; 24 in CI | local, GitHub Actions |
-| Site | 3.0.0 | https://vikas-manjunath.vercel.app (live state NOT re-checked today) |
+| Site | 3.0.0 | https://vikas-manjunath.vercel.app (live: `scripts/uptime.sh` ok 2026-12-20; evidence.json equals local build) |
 
 ## Counts that other documents quote
 Projects 11 (4 core, 7 secondary) | Claims in ledger 169: checkable 14, documented 153, self-reported 2 | Case files 11 | Sitemap URLs 22 | Certificate entries 74 (`src/content/certs.ts:6-81`) | Essays 6 (`ESSAY_ORDER`, `site.ts:156`) | Technology entries 36 (`site.ts:14-56`) | Playwright tests 47 (22 test definitions, some looped) | Parity cases 1,400
