@@ -21,3 +21,4 @@
 2026-12-20 | README drift F-01..F-04 fixed (technology count 36, Scene.tsx path, Vercel deploy text, lab parity wording) | docs_check 0 errors
 2026-12-20 | local Lighthouse: 20/20 checks ok (home perf 0.79, a11y 1.0 all routes) | recorded in docs/STATE.md
 2026-12-20 | mermaid-cli validated 9 diagrams (6 docs + plan + blueprint x2): all render
+2026-12-20 | claim drift fixed (673/474), check-repos ok, 47 e2e passed

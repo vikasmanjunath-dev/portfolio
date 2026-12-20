@@ -42,6 +42,7 @@ D-001, D-002, D-003 (blueprint §14).
 ## Red team 2026-12-09
 No success measure for visitors -> KR3.x · traffic assumed -> T-014 · outage silent -> T-016 · numbers rot -> T-017 · failure path untested -> T-018.
 ## Changelog
+- 2026-12-20: check-repos found drift again (VYBES 608->673, Campus 184->474); site text and dates updated, check now passes. Recurs whenever those repos change: re-run scripts/check-repos.sh before sharing the site.
 - 2026-12-18: live LH (mobile): a11y/best/SEO 1.0 on 6 pages; perf 0.98-1.0 except / at 0.75 (3D hero, TBT ~520 ms, deliberate trade-off, already idle-loaded with fps guard). Fixed CLS 0.033→0 with fallback font metrics (T-025).
 - 2026-12-18: B-03 decided by owner: keep the phone number on the site and in the public repo. Closed; no change.
 - 2026-12-18: update pass. Reconciled with repo: main = hardening = live = d63cbd3, CI + Uptime green, 47 e2e. Progress line recomputed (was stale). All remaining items need the owner (B-01/03/04/05); backlog of agent work is empty.
