@@ -15,6 +15,7 @@ Other documents link here for counts. Do not copy these numbers elsewhere.
 | Link check | 1646 internal links in 39 pages, 0 broken | `npm run test:links` (verify.sh) | 2026-12-20 |
 | End to end | 47 passed, 0 failed (Chromium, 51.6 s) | `npx playwright test` (verify.sh) | 2026-12-20 |
 | Production build | passed, 40 static pages | `npm run build` (verify.sh) | 2026-12-20 |
+| GitHub CI (all steps incl. Lighthouse) | success on 66c71c3, 3-4 min | `gh run watch` | 2026-12-20 |
 | Dependency audit | 0 vulnerabilities (production deps) | `npm audit --omit=dev` | 2026-12-20 |
 | Secret regex scan | 0 hits (key, token, private-key patterns over src, scripts, tests, public) | grep, see RUNBOOK | 2026-12-20 |
 | Lighthouse (local mobile, 1 run, mirror build) | 5 routes pass budgets: perf / 0.79, /brief/ 0.92, /certificates/ 0.88, /work/kadaisi-parcel/ 0.92, /work/finos/ 0.91; a11y 1 on all; best-practices 0.96; SEO 1 | `npm run test:lh` | 2026-12-20 |
