@@ -3,12 +3,12 @@
 # Vikas Manjunath · proof-of-work portfolio (v3)
 
 **Concept: "Trust is a layer", taken literally.** Every other portfolio says *trust me*. This one lets a visitor *check*:
-every claim carries an evidence tag, every core project has a full case file, and six labs built from the real projects run in the browser.
+every claim carries an evidence tag, every core project has a full case file, and six labs built from the real projects run in the browser (three are parity-tested against the original Python; VYBES LYNK, OnlyMeta and BunkBudget are not).
 
 ## Run
     npm install
     npm run dev            # http://localhost:4300
-    npm run build          # static site in ./out  (Hostinger public_html, Vercel, Netlify, GitHub Pages)
+    npm run build          # static site in ./out  (any static host; production is Vercel, see docs/DECISIONS.md D-002)
     npm run test:parity    # re-checks the lab ports against the originals (see below)
 
 ## What is on the site
@@ -18,7 +18,7 @@ every claim carries an evidence tag, every core project has a full case file, an
 | **Hero** | Three.js signal tunnel: thousands of particles pass four gates (one per core product) and each gate *declines* some of them. GPU-animated from one time uniform, code-split, with a CSS fallback. |
 | **Case files** (`/work/<slug>`) | 4 core projects (FIN-OS, VYBES LYNK, AkaarAI, DueClock) plus 7 secondary builds. Each: problem with numbers → constraints → solution → clickable architecture diagram → stack layer by layer (version + reason) → spec sheet (each row evidence-tagged with its source) → decisions (chose / rejected / why) → hard problems → proof → **what is not proven** → skills. Glossary terms explain themselves on hover. |
 | **Live labs** | The home page shows one lab per core project: FIN-OS health score, VYBES LYNK privacy, AkaarAI colour verdict, DueClock statutory clock. OnlyMeta (egress guard) and BunkBudget have theirs on their case files. Real logic, ported to TypeScript. |
-| **Constellation** | 49 technologies linked to the 11 projects (4 core, 7 secondary) that prove them. Click, drag, filter; accessible table beneath. |
+| **Constellation** | 36 technologies linked to the 11 projects (4 core, 7 secondary) that prove them. Click, drag, filter; accessible table beneath. |
 | **Verify mode (V)** | Tags every claim `CHK` / `DOC` / `SELF` with its source. |
 | **Zen mode (Z)** | No 3D, grain, cursor or smooth scroll. Automatic for reduced motion. |
 | **⌘K / Ctrl+K** | Command palette over projects, technologies, essays and actions. `T` toggles the theme. |
@@ -37,12 +37,14 @@ To regenerate the DueClock cases from the real engine:
 `python3 scripts/parity/gen_clock_cases.py ~/Desktop/DueClock > scripts/parity/clock_cases.json`
 
 ## Where things are
+- Documentation suite: [docs/README.md](docs/README.md).
 - `src/content/` all copy and data. `flagship.ts`, `systems.ts`, `builds.ts` (projects), `site.ts` (technology, timeline, essays, FAQ, numbers), `gloss.ts` (hover definitions).
 - `src/labs/` the pure engines (`clock.ts`, `akaar.ts`, `finos.ts`, `misc.ts`). `src/components/labs/` their UIs.
-- `src/components/Scene.tsx` the 3D hero. `Constellation.tsx` the technology graph. `ArchDiagram.tsx` the architecture diagrams.
+- `src/components/Dive.tsx` and `DiveScene.tsx` the 3D hero. `Constellation.tsx` the technology graph. `ArchDiagram.tsx` the architecture diagrams.
 - `src/app/globals.css` all tokens and styles. Palette is carried over from the previous site: `#03060f #0a1030 #2a3fd6 #c6f135 #9db1e8 #8b98c8`.
 
-## Deploy on Hostinger
+## Deploy
+Production is on Vercel: `bash scripts/verify.sh --deploy` (see [docs/operations/RUNBOOK.md](docs/operations/RUNBOOK.md)). To use Apache hosting such as Hostinger instead:
 1. Replace `vikas-manjunath.vercel.app` in `src/content/site.ts` (`SITE_URL`), `public/robots.txt` and `public/sitemap.xml`.
 2. `npm run build`, then upload the **contents** of `out/` to `public_html` (include the hidden `.htaccess`: HTTPS, caching and security headers).
 3. hPanel → SSL → install the free certificate.

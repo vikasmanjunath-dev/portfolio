@@ -66,6 +66,7 @@ Parity 1,400 · e2e: smoke, security headers/CSP, 22 sitemap routes at 360 px ·
 ## 13 Layout
 src/{app,components,content,labs} · tests · scripts · public.
 ## 14 ADRs
+Moved to [docs/DECISIONS.md](docs/DECISIONS.md) on 2026-12-20 (single source). Original text below is SUPERSEDED.
 **D-001 contact** (cost .4, upkeep .3, control .3): FormSubmit 4.1 / serverless+mail 3.3 / own server 2.2 -> FormSubmit. Revisit: lost mail or spam.
 **D-002 hosting** (cost .4, upkeep .3, headers .3): Vercel 5,5,5=5.0 / Netlify 5,4,5=4.7 / Hostinger 2,3,5=3.2 -> Vercel. Reversible (.htaccess kept).
 **D-003 deploy** (drift risk .5, effort .3, control .2): Vercel Git integration 5,5,3=4.6 / Actions deploy job 4,3,4=3.7 / manual CLI 2,2,5=2.6 -> recommend Git integration; needs owner (B-04). Until then manual.

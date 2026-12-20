@@ -17,3 +17,7 @@
 2026-12-18 | B-03 closed: owner keeps phone number public
 2026-12-18 | T-025 CLS 0 via fallback font | 47 e2e passed
 2026-12-20 | Geist fallback font tried (Arial-matched): CLS worse (0.04-0.10 vs 0-0.016), reverted. Live audit after serif fix: CLS 0 on /, /brief/, /certificates/; parity essay 0.016 accepted
+2026-12-20 | docs suite built (docs/, tools/docs_check.py); ADRs moved to docs/DECISIONS.md | verify.sh: 47 e2e passed, parity 0 mismatches, 1646 links ok, audit 0 vulns
+2026-12-20 | README drift F-01..F-04 fixed (technology count 36, Scene.tsx path, Vercel deploy text, lab parity wording) | docs_check 0 errors
+2026-12-20 | local Lighthouse: 20/20 checks ok (home perf 0.79, a11y 1.0 all routes) | recorded in docs/STATE.md
+2026-12-20 | mermaid-cli validated 9 diagrams (6 docs + plan + blueprint x2): all render
